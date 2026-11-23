@@ -1,0 +1,42 @@
+# Node & Monorepo
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+dist/
+.turbo/
+
+# Website builds & cache
+website/
+**/.next/
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Flutter & Dart
+.dart_tool/
+.packages
+build/
+.pub-cache/
+.pub/
+
+# Android
+**/android/.gradle/
+**/android/app/build/
+**/android/local.properties
+**/android/captures/
+**/android/.idea/
+
+# Operating System & IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.iml

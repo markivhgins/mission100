@@ -1,0 +1,1047 @@
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-07-26 14:00:14"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-07-26 14:00:14"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-07-26 14:00:14"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-07-26 14:00:14"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-07-26 14:00:14"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-07-26 14:00:14"}
+{"level":"info","message":"SIGTERM received. Starting graceful shutdown...","service":"mission100-api","timestamp":"2026-07-26 14:05:59"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-07-26 14:06:01"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-07-26 14:06:01"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-07-26 14:06:01"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-07-26 14:06:01"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-07-26 14:06:01"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-07-26 14:06:01"}
+{"level":"info","message":"SIGTERM received. Starting graceful shutdown...","service":"mission100-api","timestamp":"2026-07-26 14:22:15"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-07-26 14:22:17"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-07-26 14:22:17"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-07-26 14:22:17"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-07-26 14:22:17"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-07-26 14:22:17"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-07-26 14:22:17"}
+{"level":"info","message":"SIGTERM received. Starting graceful shutdown...","service":"mission100-api","timestamp":"2026-07-26 14:23:01"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-07-26 14:23:02"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-07-26 14:23:02"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-07-26 14:23:02"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-07-26 14:23:02"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-07-26 14:23:02"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-07-26 14:23:02"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-08-21 12:38:32"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-08-21 12:38:32"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-08-21 12:38:32"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-08-21 12:38:32"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-08-21 12:38:32"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-08-21 12:38:32"}
+{"level":"info","message":"Audit: LOGIN by 6a5f43eb1a1a4e616fa35ef8","service":"mission100-api","timestamp":"2026-08-21 12:41:06"}
+{"level":"info","message":"User logged in: admin@mission100.health","service":"mission100-api","timestamp":"2026-08-21 12:41:06"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:11:06 +0000] \"POST /api/auth/login HTTP/1.1\" 200 945 \"http://localhost:5175/login\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:41:06"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:11:06 +0000] \"GET /api/admin/reports/revenue?months=6 HTTP/1.1\" 200 60 \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:41:06"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:11:06 +0000] \"GET /api/admin/reports/revenue?months=6 HTTP/1.1\" 200 60 \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:41:06"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:11:06 +0000] \"GET /api/admin/dashboard HTTP/1.1\" 200 - \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:41:06"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:11:06 +0000] \"GET /api/admin/dashboard HTTP/1.1\" 200 - \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:41:06"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:11:56 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:41:56"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:11:56 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:41:56"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:11:56 +0000] \"GET /api/admin/users?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:41:56"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:11:56 +0000] \"GET /api/admin/users?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:41:56"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:04 +0000] \"GET /api/admin/doctors?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/doctors\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:04"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:04 +0000] \"GET /api/admin/doctors?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/doctors\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:04"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:04 +0000] \"GET /api/admin/appointments?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/appointments\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:04"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:04 +0000] \"GET /api/admin/appointments?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/appointments\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:04"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:14 +0000] \"GET /api/admin/payments?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/payments\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:14"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:14 +0000] \"GET /api/admin/payments?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/payments\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:14"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:17 +0000] \"GET /api/content?limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/content\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:17"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:17 +0000] \"GET /api/content?limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/content\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:17"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:18 +0000] \"GET /api/admin/ai-logs?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/ai-logs\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:18"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:18 +0000] \"GET /api/admin/ai-logs?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/ai-logs\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:18"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:19 +0000] \"GET /api/admin/audit?page=1&limit=50 HTTP/1.1\" 404 64 \"http://localhost:5175/audit\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:19"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:19 +0000] \"GET /api/admin/audit?page=1&limit=50 HTTP/1.1\" 404 64 \"http://localhost:5175/audit\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:19"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:20 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/plans\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:20"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:20 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/plans\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:20"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:21 +0000] \"GET /api/admin/audit?page=1&limit=50 HTTP/1.1\" 404 64 \"http://localhost:5175/audit\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:21"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:21 +0000] \"GET /api/admin/audit?page=1&limit=50 HTTP/1.1\" 404 64 \"http://localhost:5175/audit\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:21"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:22 +0000] \"GET /api/admin/ai-logs?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/ai-logs\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:22"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:22 +0000] \"GET /api/admin/ai-logs?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/ai-logs\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:22"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:22 +0000] \"GET /api/admin/appointments?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/appointments\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:22"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:22 +0000] \"GET /api/admin/appointments?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/appointments\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:22"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:23 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:23"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:23 +0000] \"GET /api/admin/users?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:23"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:24 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:24"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:24 +0000] \"GET /api/admin/users?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:24"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:26 +0000] \"GET /api/admin/reports/revenue?months=6 HTTP/1.1\" 200 60 \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:26"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:26 +0000] \"GET /api/admin/reports/revenue?months=6 HTTP/1.1\" 200 60 \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:26"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:26 +0000] \"GET /api/admin/dashboard HTTP/1.1\" 200 - \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:26"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:12:26 +0000] \"GET /api/admin/dashboard HTTP/1.1\" 200 - \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:42:26"}
+{"level":"info","message":"SIGTERM received. Starting graceful shutdown...","service":"mission100-api","timestamp":"2026-08-21 12:52:54"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-08-21 12:52:56"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-08-21 12:52:56"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-08-21 12:52:56"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-08-21 12:52:56"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-08-21 12:52:56"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-08-21 12:52:56"}
+{"level":"info","message":"SIGTERM received. Starting graceful shutdown...","service":"mission100-api","timestamp":"2026-08-21 12:53:11"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-08-21 12:53:13"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-08-21 12:53:13"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-08-21 12:53:13"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-08-21 12:53:13"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-08-21 12:53:13"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-08-21 12:53:13"}
+{"level":"info","message":"SIGTERM received. Starting graceful shutdown...","service":"mission100-api","timestamp":"2026-08-21 12:53:32"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-08-21 12:53:33"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-08-21 12:53:33"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-08-21 12:53:33"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-08-21 12:53:33"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-08-21 12:53:33"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-08-21 12:53:33"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:24:14 +0000] \"GET /api/admin/reports/revenue?months=6 HTTP/1.1\" 200 60 \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:54:14"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:24:14 +0000] \"GET /api/admin/reports/revenue?months=6 HTTP/1.1\" 200 60 \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:54:14"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:24:14 +0000] \"GET /api/admin/dashboard HTTP/1.1\" 200 - \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:54:14"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:24:15 +0000] \"GET /api/admin/dashboard HTTP/1.1\" 200 - \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:54:15"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:25:08 +0000] \"GET /api/admin/reports/revenue?months=6 HTTP/1.1\" 200 60 \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:55:08"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:25:08 +0000] \"GET /api/admin/reports/revenue?months=6 HTTP/1.1\" 200 60 \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:55:08"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:25:09 +0000] \"GET /api/admin/dashboard HTTP/1.1\" 200 - \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:55:09"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:25:10 +0000] \"GET /api/admin/dashboard HTTP/1.1\" 200 - \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:55:10"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:26:59 +0000] \"GET /api/auth/me HTTP/1.1\" 401 92 \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:56:59"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:26:59 +0000] \"GET /api/auth/me HTTP/1.1\" 401 92 \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:56:59"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:26:59 +0000] \"POST /api/auth/refresh-token HTTP/1.1\" 401 50 \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:56:59"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:26:59 +0000] \"POST /api/auth/refresh-token HTTP/1.1\" 200 532 \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:56:59"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:26:59 +0000] \"GET /api/auth/me HTTP/1.1\" 200 429 \"http://localhost:5175/login\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:56:59"}
+{"level":"info","message":"Audit: LOGIN by 6a5f43eb1a1a4e616fa35ef8","service":"mission100-api","timestamp":"2026-08-21 12:57:13"}
+{"level":"info","message":"User logged in: admin@mission100.health","service":"mission100-api","timestamp":"2026-08-21 12:57:13"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:13 +0000] \"POST /api/auth/login HTTP/1.1\" 200 945 \"http://localhost:5175/login\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:13"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:13 +0000] \"GET /api/admin/reports/revenue?months=6 HTTP/1.1\" 200 60 \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:13"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:13 +0000] \"GET /api/admin/reports/revenue?months=6 HTTP/1.1\" 200 60 \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:13"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:13 +0000] \"GET /api/admin/dashboard HTTP/1.1\" 200 - \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:13"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:13 +0000] \"GET /api/admin/dashboard HTTP/1.1\" 200 - \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:13"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:17 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:17"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:17 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:17"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:17 +0000] \"GET /api/admin/users?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:17"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:17 +0000] \"GET /api/admin/users?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:17"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:38 +0000] \"GET /api/admin/doctors?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/doctors\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:38"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:38 +0000] \"GET /api/admin/doctors?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/doctors\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:38"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:39 +0000] \"GET /api/admin/appointments?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/appointments\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:39"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:39 +0000] \"GET /api/admin/appointments?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/appointments\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:39"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:40 +0000] \"GET /api/admin/payments?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/payments\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:40"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:40 +0000] \"GET /api/admin/payments?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/payments\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:40"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:43 +0000] \"GET /api/content?limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/content\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:43"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:43 +0000] \"GET /api/content?limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/content\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:43"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:44 +0000] \"GET /api/admin/ai-logs?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/ai-logs\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:44"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:44 +0000] \"GET /api/admin/ai-logs?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/ai-logs\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:44"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:46 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/plans\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:46"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:46 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/plans\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:46"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:47 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:47"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:47 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:47"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:47 +0000] \"GET /api/admin/users?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:47"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:27:47 +0000] \"GET /api/admin/users?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 12:57:47"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:05 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:05"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:05 +0000] \"GET /api/admin/users?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:05"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:05 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:05"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:05 +0000] \"GET /api/admin/users?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:05"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:23 +0000] \"GET /api/auth/me HTTP/1.1\" 200 429 \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:23"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:23 +0000] \"GET /api/auth/me HTTP/1.1\" 200 429 \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:23"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:24 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:24"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:24 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:24"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:24 +0000] \"GET /api/admin/users?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:24"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:24 +0000] \"GET /api/admin/users?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:24"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:34 +0000] \"GET /api/auth/me HTTP/1.1\" 200 429 \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:34"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:34 +0000] \"GET /api/auth/me HTTP/1.1\" 200 429 \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:34"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:34 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:34"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:34 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:34"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:34 +0000] \"GET /api/admin/users?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:34"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:34 +0000] \"GET /api/admin/users?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:34"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:41 +0000] \"GET /api/admin/reports/revenue?months=6 HTTP/1.1\" 200 60 \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:41"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:41 +0000] \"GET /api/admin/reports/revenue?months=6 HTTP/1.1\" 200 60 \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:41"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:42 +0000] \"GET /api/admin/dashboard HTTP/1.1\" 200 - \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:42"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:42 +0000] \"GET /api/admin/dashboard HTTP/1.1\" 200 - \"http://localhost:5175/dashboard\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:42"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:43 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:43"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:43 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:43"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:43 +0000] \"GET /api/admin/users?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:43"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:30:43 +0000] \"GET /api/admin/users?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:00:43"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:31:33 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:01:33"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:31:33 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:01:33"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:31:33 +0000] \"GET /api/admin/users?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:01:33"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:31:33 +0000] \"GET /api/admin/users?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/users\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:01:33"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:33:09 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/plans\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:03:09"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:33:09 +0000] \"GET /api/admin/plans HTTP/1.1\" 200 26 \"http://localhost:5175/plans\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:03:09"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:33:09 +0000] \"GET /api/admin/ai-logs?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/ai-logs\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:03:09"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:33:10 +0000] \"GET /api/admin/ai-logs?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/ai-logs\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:03:10"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:33:10 +0000] \"GET /api/content?limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/content\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:03:10"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:33:10 +0000] \"GET /api/content?limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/content\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:03:10"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:33:10 +0000] \"GET /api/admin/payments?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/payments\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:03:10"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:33:10 +0000] \"GET /api/admin/payments?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/payments\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:03:10"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:33:10 +0000] \"GET /api/admin/appointments?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/appointments\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:03:10"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:33:10 +0000] \"GET /api/admin/appointments?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/appointments\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:03:10"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:33:11 +0000] \"GET /api/admin/doctors?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/doctors\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:03:11"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:33:11 +0000] \"GET /api/admin/doctors?page=1&limit=20 HTTP/1.1\" 200 - \"http://localhost:5175/doctors\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:03:11"}
+{"level":"info","message":"::1 - - [21/Aug/2026:07:33:12 +0000] \"POST /api/auth/logout HTTP/1.1\" 200 53 \"http://localhost:5175/doctors\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-21 13:03:12"}
+{"level":"info","message":"SIGTERM received. Starting graceful shutdown...","service":"mission100-api","timestamp":"2026-08-21 13:08:14"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-08-21 13:08:16"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-08-21 13:08:16"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-08-21 13:08:16"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-08-21 13:08:16"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-08-21 13:08:16"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-08-21 13:08:16"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-21 14:17:47"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-21 14:17:58"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-21 14:17:58"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-21 14:17:58"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-21 14:57:07"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-21 14:57:07"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-21 14:57:18"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-21 14:57:18"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-21 14:57:18"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-21 15:17:45"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-21 15:17:45"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-21 16:01:51"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-21 16:01:51"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-21 16:01:51"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-21 17:01:17"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-21 17:01:17"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-21 18:00:16"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-21 18:00:16"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-21 18:00:16"}
+{"level":"info","message":"SIGTERM received. Starting graceful shutdown...","service":"mission100-api","timestamp":"2026-08-21 18:19:35"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-08-21 18:19:37"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-08-21 18:19:37"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-08-21 18:19:37"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-08-21 18:19:37"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-08-21 18:19:37"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-08-21 18:19:37"}
+{"level":"info","message":"SIGTERM received. Starting graceful shutdown...","service":"mission100-api","timestamp":"2026-08-21 18:47:41"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-08-21 18:58:26"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-08-21 18:58:26"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-08-21 18:58:26"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-08-21 18:58:26"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-08-21 18:58:26"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-08-21 18:58:26"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-21 19:41:48"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-21 19:41:48"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-21 19:41:58"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-21 19:41:58"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-21 19:41:58"}
+{"level":"info","message":"SIGTERM received. Starting graceful shutdown...","service":"mission100-api","timestamp":"2026-08-21 20:21:37"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-08-21 20:21:40"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-08-21 20:21:40"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-08-21 20:21:40"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-08-21 20:21:40"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-08-21 20:21:40"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-08-21 20:21:40"}
+{"level":"info","message":"SIGTERM received. Starting graceful shutdown...","service":"mission100-api","timestamp":"2026-08-21 20:21:47"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-08-21 20:21:49"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-08-21 20:21:49"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-08-21 20:21:49"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-08-21 20:21:49"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-08-21 20:21:49"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-08-21 20:21:49"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-21 21:11:12"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-21 21:11:12"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-21 21:32:47"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-21 21:32:47"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-21 21:32:47"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-21 23:44:05"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-21 23:44:05"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 01:22:44"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 01:22:44"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-22 01:40:38"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-22 01:40:38"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 01:40:38"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 01:57:49"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 01:57:49"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-22 02:50:16"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-22 03:06:05"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 03:06:05"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-22 03:23:02"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-22 03:40:25"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 03:40:25"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-22 03:56:49"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-22 04:12:14"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 04:12:14"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-22 04:28:46"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-22 04:45:04"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 04:45:04"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-22 05:00:42"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-22 05:16:18"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 05:16:18"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-22 05:24:15"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-22 05:41:34"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 05:41:34"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-22 05:58:17"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-22 06:13:36"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 06:13:36"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-22 06:29:31"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-22 06:46:49"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 06:46:49"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-22 07:03:20"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-22 07:20:22"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 07:20:22"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-22 07:35:59"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-22 07:51:02"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 07:51:02"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-22 08:08:26"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-22 08:26:10"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 08:26:10"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-22 08:42:20"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-22 08:57:53"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 08:57:53"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-22 09:04:20"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-22 09:04:29"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 09:04:29"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-22 09:50:45"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-22 10:05:20"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 10:05:20"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 10:22:44"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-22 10:22:45"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-22 10:39:23"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 10:39:23"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-22 10:56:10"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-22 11:06:20"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 11:06:20"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 11:07:44"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-22 11:07:45"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-22 11:07:55"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 11:07:55"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 12:06:27"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-22 12:22:22"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-22 12:22:22"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-22 12:22:22"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-08-26 13:17:19"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-08-26 13:17:19"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-08-26 13:17:19"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-08-26 13:17:19"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-08-26 13:17:19"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-08-26 13:17:19"}
+{"level":"info","message":"Audit: LOGIN by 6a60b30e9007a4451b30be20","service":"mission100-api","timestamp":"2026-08-26 13:29:21"}
+{"level":"info","message":"User logged in: shivamkumar123456@gmail.com","service":"mission100-api","timestamp":"2026-08-26 13:29:21"}
+{"level":"info","message":"::1 - - [26/Aug/2026:07:59:21 +0000] \"POST /api/auth/login HTTP/1.1\" 200 - \"http://localhost:54375/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 13:29:21"}
+{"level":"info","message":"::1 - - [26/Aug/2026:07:59:22 +0000] \"GET /api/health/checkups HTTP/1.1\" 200 790 \"http://localhost:54375/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 13:29:22"}
+{"level":"info","message":"::1 - - [26/Aug/2026:07:59:22 +0000] \"GET /api/doctors/search HTTP/1.1\" 200 - \"http://localhost:54375/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 13:29:22"}
+{"level":"info","message":"::1 - - [26/Aug/2026:07:59:22 +0000] \"GET /api/appointments HTTP/1.1\" 200 26 \"http://localhost:54375/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 13:29:22"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:02:35 +0000] \"GET /api/doctors/search HTTP/1.1\" 304 - \"http://localhost:54375/\" \"Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 13:32:35"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:02:35 +0000] \"GET /api/health/checkups HTTP/1.1\" 304 - \"http://localhost:54375/\" \"Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 13:32:35"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:02:35 +0000] \"GET /api/appointments HTTP/1.1\" 304 - \"http://localhost:54375/\" \"Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 13:32:35"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:08:15 +0000] \"GET /api/content?page=1&limit=10 HTTP/1.1\" 200 - \"http://localhost:54375/\" \"Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 13:38:15"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:15:47 +0000] \"GET /api/content?page=1&limit=10 HTTP/1.1\" 304 - \"http://localhost:54375/\" \"Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 13:45:47"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:17:01 +0000] \"GET /api/content?page=1&limit=10 HTTP/1.1\" 304 - \"http://localhost:54375/\" \"Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 13:47:01"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:17:48 +0000] \"GET /api/content?page=1&limit=10 HTTP/1.1\" 304 - \"http://localhost:54375/\" \"Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 13:47:48"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:20:57 +0000] \"GET /api/doctors/search HTTP/1.1\" 200 14481 \"-\" \"curl/8.7.1\"","service":"mission100-api","timestamp":"2026-08-26 13:50:57"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:23:25 +0000] \"GET /api/content?page=1&limit=10 HTTP/1.1\" 304 - \"http://localhost:54375/\" \"Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 13:53:25"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:26:09 +0000] \"GET /api/appointments HTTP/1.1\" 401 92 \"http://localhost:54375/\" \"Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 13:56:09"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:26:09 +0000] \"GET /api/health/checkups HTTP/1.1\" 401 92 \"http://localhost:54375/\" \"Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 13:56:09"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:26:09 +0000] \"GET /api/doctors/search HTTP/1.1\" 304 - \"http://localhost:54375/\" \"Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 13:56:09"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:26:10 +0000] \"POST /api/auth/refresh-token HTTP/1.1\" 200 548 \"http://localhost:54375/\" \"Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 13:56:10"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:26:10 +0000] \"POST /api/auth/refresh-token HTTP/1.1\" 401 50 \"http://localhost:54375/\" \"Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 13:56:10"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:26:11 +0000] \"GET /api/health/checkups HTTP/1.1\" 304 - \"http://localhost:54375/\" \"Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 13:56:11"}
+{"level":"info","message":"SIGTERM received. Starting graceful shutdown...","service":"mission100-api","timestamp":"2026-08-26 13:59:47"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-08-26 13:59:57"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-08-26 13:59:57"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-08-26 13:59:57"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-08-26 13:59:57"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-08-26 13:59:57"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-08-26 13:59:57"}
+{"level":"info","message":"SIGTERM received. Starting graceful shutdown...","service":"mission100-api","timestamp":"2026-08-26 14:00:34"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-08-26 14:00:41"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-08-26 14:00:41"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-02.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-08-26 14:00:41"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-08-26 14:00:41"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-08-26 14:00:41"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-08-26 14:00:41"}
+{"level":"info","message":"SIGTERM received. Starting graceful shutdown...","service":"mission100-api","timestamp":"2026-08-26 14:01:21"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-08-26 14:01:34"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-08-26 14:01:34"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-08-26 14:01:34"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-08-26 14:01:34"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-08-26 14:01:34"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-08-26 14:01:34"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-08-26 14:02:41"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-08-26 14:02:41"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-08-26 14:02:41"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-08-26 14:02:41"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-08-26 14:02:41"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-08-26 14:02:41"}
+{"level":"info","message":"Audit: LOGIN by 6a60b30e9007a4451b30be20","service":"mission100-api","timestamp":"2026-08-26 14:06:09"}
+{"level":"info","message":"User logged in: shivamkumar123456@gmail.com","service":"mission100-api","timestamp":"2026-08-26 14:06:09"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:36:09 +0000] \"POST /api/auth/login HTTP/1.1\" 200 - \"http://localhost:54375/\" \"Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:06:09"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:36:10 +0000] \"GET /api/doctors/search HTTP/1.1\" 304 - \"http://localhost:54375/\" \"Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:06:10"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:36:10 +0000] \"GET /api/health/checkups HTTP/1.1\" 304 - \"http://localhost:54375/\" \"Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:06:10"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:36:10 +0000] \"GET /api/appointments HTTP/1.1\" 304 - \"http://localhost:54375/\" \"Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:06:10"}
+{"level":"info","message":"Audit: LOGIN by 6a60b30e9007a4451b30be20","service":"mission100-api","timestamp":"2026-08-26 14:13:19"}
+{"level":"info","message":"User logged in: shivamkumar123456@gmail.com","service":"mission100-api","timestamp":"2026-08-26 14:13:19"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:43:19 +0000] \"POST /api/auth/login HTTP/1.1\" 200 - \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:13:19"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:43:20 +0000] \"GET /api/health/checkups HTTP/1.1\" 200 790 \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:13:20"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:43:20 +0000] \"GET /api/doctors/search HTTP/1.1\" 200 - \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:13:20"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:43:20 +0000] \"GET /api/appointments HTTP/1.1\" 200 26 \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:13:20"}
+{"level":"info","message":"✅ Razorpay subscription order created: order_TUKvz7IBblBHPD for ₹2999","service":"mission100-api","timestamp":"2026-08-26 14:13:58"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:43:58 +0000] \"POST /api/payments/create-subscription-order HTTP/1.1\" 201 513 \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:13:58"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:46:50 +0000] \"GET /api/health/checkups HTTP/1.1\" 304 - \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:16:50"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:46:50 +0000] \"GET /api/doctors/search HTTP/1.1\" 304 - \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:16:50"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:46:50 +0000] \"GET /api/appointments HTTP/1.1\" 304 - \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:16:50"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:50:06 +0000] \"GET /api/health/checkups HTTP/1.1\" 304 - \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:20:06"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:50:06 +0000] \"GET /api/doctors/search HTTP/1.1\" 304 - \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:20:06"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:50:06 +0000] \"GET /api/appointments HTTP/1.1\" 304 - \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:20:06"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:50:43 +0000] \"GET /api/doctors/search HTTP/1.1\" 304 - \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:20:43"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:54:20 +0000] \"GET /api/doctors/search HTTP/1.1\" 304 - \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:24:20"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:54:20 +0000] \"GET /api/health/checkups HTTP/1.1\" 304 - \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:24:20"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:54:20 +0000] \"GET /api/appointments HTTP/1.1\" 304 - \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:24:20"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:55:26 +0000] \"GET /api/users/profile HTTP/1.1\" 200 - \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:25:26"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:55:57 +0000] \"GET /api/users/profile HTTP/1.1\" 304 - \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:25:57"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:58:45 +0000] \"GET /api/appointments HTTP/1.1\" 401 92 \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:28:45"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:58:45 +0000] \"GET /api/health/checkups HTTP/1.1\" 401 92 \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:28:45"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:58:45 +0000] \"GET /api/doctors/search HTTP/1.1\" 304 - \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:28:45"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:58:46 +0000] \"POST /api/auth/refresh-token HTTP/1.1\" 200 548 \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:28:46"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:58:46 +0000] \"GET /api/appointments HTTP/1.1\" 304 - \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:28:46"}
+{"level":"info","message":"::1 - - [26/Aug/2026:08:58:46 +0000] \"POST /api/auth/refresh-token HTTP/1.1\" 401 50 \"http://localhost:64520/\" \"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36\"","service":"mission100-api","timestamp":"2026-08-26 14:28:46"}
+{"level":"info","message":"SIGTERM received. Starting graceful shutdown...","service":"mission100-api","timestamp":"2026-08-26 14:36:44"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-08-26 14:36:52"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-08-26 14:36:52"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-08-26 14:36:52"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-08-26 14:36:52"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-08-26 14:36:52"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-08-26 14:36:52"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-26 17:02:59"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-26 17:02:59"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-26 17:02:59"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-26 17:41:41"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-26 17:41:41"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-26 17:41:52"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-26 17:41:52"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-26 17:41:52"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-26 17:48:14"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-26 17:48:14"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-26 17:48:24"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-26 17:48:25"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-26 17:48:25"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-26 18:50:24"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-26 18:50:34"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-26 18:50:34"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-26 18:50:34"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-26 19:56:55"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-26 19:57:12"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-26 19:57:12"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-26 20:21:29"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-26 20:21:29"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-26 20:21:29"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-27 00:08:02"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-27 00:08:02"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 00:08:02"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-27 03:45:09"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-27 03:45:09"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 03:45:09"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 04:01:28"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-27 04:18:00"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-27 04:18:00"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 04:18:00"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 05:22:32"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 09:53:18"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 09:53:18"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-27 09:53:28"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-27 09:53:28"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 09:53:28"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-27 10:07:08"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-27 10:07:08"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 10:07:08"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-27 11:18:54"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-27 11:18:55"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 11:18:55"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 12:22:48"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 12:22:48"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-27 12:22:59"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-27 12:22:59"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 12:22:59"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 13:03:13"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 13:03:13"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-27 13:37:13"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-27 13:37:23"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 13:37:23"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 14:04:14"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-27 14:42:25"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-27 14:42:25"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 14:42:25"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 19:07:40"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-27 19:43:56"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-27 19:43:56"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 19:43:56"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 20:00:21"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-27 20:05:23"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-27 20:05:23"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 20:05:23"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 23:55:48"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 23:55:48"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-27 23:55:58"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-27 23:55:58"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-27 23:55:58"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 00:57:24"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 00:57:24"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-28 00:57:34"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-28 00:57:34"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 00:57:34"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 01:41:16"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 01:41:16"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-28 02:14:41"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-28 02:14:41"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 02:14:41"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 03:18:06"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 03:18:06"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-28 03:18:17"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-28 03:18:17"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 03:18:17"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 04:22:49"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 04:22:49"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-28 04:22:59"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-28 04:22:59"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 04:22:59"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 05:22:39"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 05:22:39"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-28 05:36:18"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-28 05:36:18"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 05:36:18"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 06:29:05"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 06:29:05"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-28 06:46:50"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-28 06:46:50"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 06:46:50"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 07:37:15"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 07:37:15"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-28 07:37:26"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-28 07:37:26"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 07:37:26"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 07:55:15"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 07:55:15"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-28 07:55:26"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-28 07:55:26"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 07:55:26"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 08:38:15"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 08:38:15"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-28 10:40:22"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-28 10:40:22"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 10:40:22"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 11:41:19"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 13:42:56"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-28 14:58:37"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-28 14:58:37"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 14:58:37"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 15:04:05"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-28 16:07:08"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-28 16:07:17"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 16:07:17"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 18:06:12"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-28 18:40:20"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-28 18:40:20"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 18:40:20"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 19:07:13"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-28 19:23:32"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-28 19:23:32"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 19:23:32"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 19:38:40"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-28 20:56:43"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-28 20:56:43"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 20:56:43"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 21:35:34"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 21:35:34"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-28 21:35:45"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-28 21:35:45"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 21:35:45"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 21:53:49"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 21:53:50"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-28 21:54:00"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-28 21:54:00"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 21:54:00"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 22:55:06"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 22:55:06"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-28 22:55:17"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-28 22:55:17"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 22:55:17"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 23:37:02"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-28 23:37:02"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 00:09:04"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 00:09:04"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 00:09:04"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 00:38:03"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 01:56:40"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 03:07:30"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 03:07:30"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 03:07:30"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 04:12:03"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 04:12:13"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 04:12:13"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 04:12:13"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 05:32:43"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 05:50:46"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 05:50:46"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 05:50:46"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 06:06:34"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 06:06:34"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 07:23:22"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 07:26:14"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 07:26:14"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 07:46:17"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 07:46:17"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 07:46:27"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 07:46:27"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 07:46:27"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 07:48:20"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 07:48:20"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 07:48:30"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 07:48:30"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 07:48:30"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 09:18:49"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 09:18:49"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 09:19:00"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 09:19:00"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 09:19:00"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 09:21:24"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 09:21:24"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 09:21:35"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 09:21:35"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 09:21:35"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 10:38:11"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 10:38:11"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 10:38:21"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 10:38:21"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 10:38:21"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 11:36:47"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 11:36:47"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 11:54:45"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 11:54:45"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 11:54:45"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 12:37:47"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 12:37:47"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 12:53:41"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 12:53:41"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 12:53:41"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 13:11:36"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 13:11:36"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 13:11:47"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 13:11:47"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 13:11:47"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 13:38:48"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 13:38:48"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 13:38:59"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 13:38:59"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 13:38:59"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 14:40:02"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 14:40:02"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 14:40:02"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 14:40:02"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 14:56:41"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 14:56:41"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 14:56:41"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 15:13:27"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 15:13:27"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 15:13:27"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 15:21:13"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 15:21:13"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 15:21:13"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 15:36:29"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 15:36:29"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 15:40:56"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 15:40:56"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 15:40:56"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 15:58:51"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 15:58:51"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 15:59:01"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 15:59:01"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 15:59:01"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 16:41:52"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 16:41:52"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 16:46:21"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 16:46:21"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 16:46:21"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 17:03:48"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 17:03:48"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 17:03:58"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 17:03:58"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 17:03:58"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 18:06:27"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 18:06:27"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 18:06:37"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 18:06:38"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 18:06:38"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 18:47:25"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 18:47:25"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 19:02:46"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 19:02:46"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 19:02:46"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 19:18:18"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 19:18:18"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 19:18:29"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 19:18:29"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 19:18:29"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 19:36:01"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 19:36:01"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 19:48:30"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 19:48:31"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 19:48:31"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 20:06:23"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 20:06:23"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 20:23:00"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 20:23:00"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 20:23:00"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 20:49:27"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 20:49:27"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 21:50:28"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 21:50:29"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 21:50:29"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 22:51:28"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 22:51:28"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 22:51:38"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 22:51:38"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 22:51:38"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-29 23:52:09"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-29 23:52:09"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-29 23:52:09"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 00:53:05"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 01:54:07"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 01:54:07"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 01:54:17"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 01:54:17"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 01:54:17"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 02:58:36"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 02:58:36"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 02:58:47"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 02:58:47"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 02:58:47"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 03:18:35"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 03:18:35"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 04:22:56"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 04:22:56"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 04:22:56"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 05:27:38"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 05:27:38"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 05:27:49"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 05:27:49"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 05:27:49"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 05:48:57"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 05:48:57"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 06:53:19"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 06:53:19"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 06:53:19"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 07:47:08"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 07:47:08"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 07:47:18"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 07:47:18"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 07:47:18"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 07:48:18"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 07:48:18"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 07:50:01"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 07:50:01"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 07:50:01"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 08:05:46"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 08:05:46"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 08:05:56"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 08:05:56"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 08:05:56"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 08:50:57"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 08:50:57"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 08:51:07"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 08:51:07"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 08:51:07"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 09:07:41"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 09:07:41"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 09:07:51"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 09:07:51"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 09:07:51"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 09:35:46"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 09:35:46"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 09:51:58"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 09:51:59"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 09:51:59"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 10:08:01"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 10:08:01"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 10:25:27"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 10:25:28"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 10:25:28"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 10:52:58"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 10:52:58"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 11:10:40"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 11:10:40"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 11:10:40"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 11:27:51"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 11:27:51"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 11:28:02"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 11:28:02"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 11:28:02"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 11:38:53"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 11:38:53"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 11:39:04"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 11:39:04"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 11:39:04"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 11:50:16"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 11:50:16"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 11:50:26"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 11:50:26"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 11:50:26"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 13:28:54"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 13:28:54"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 13:29:04"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 13:29:04"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 13:29:04"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 14:33:25"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 14:33:25"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 14:33:36"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 14:33:36"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 14:33:36"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 15:12:42"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 16:00:09"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 16:13:42"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 16:13:42"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 16:13:42"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 17:14:42"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 18:15:53"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 18:15:53"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 18:15:53"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 18:32:13"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 21:18:43"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 21:18:43"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 21:18:53"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 21:18:53"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 21:18:53"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 21:52:14"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 21:52:14"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 21:52:25"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 21:52:26"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 21:52:26"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 22:07:46"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 22:07:46"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 22:07:46"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 22:19:43"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 22:19:53"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 22:19:53"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 22:19:53"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 22:48:05"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 22:48:15"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 22:48:15"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 22:48:15"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 23:06:05"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 23:06:05"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 23:06:15"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 23:06:15"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 23:06:15"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 23:57:27"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 23:57:27"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-30 23:57:37"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-30 23:57:37"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-30 23:57:37"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 00:13:09"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 00:13:09"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-31 00:20:47"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-31 00:20:47"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 00:20:47"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 01:24:32"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 01:24:32"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-31 01:24:42"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-31 01:24:42"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 01:24:42"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 01:43:03"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 01:43:03"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-31 02:47:23"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-31 02:47:23"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 02:47:23"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 03:05:02"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 03:05:02"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-31 04:09:15"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-31 04:09:15"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 04:09:15"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 05:14:12"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 05:14:12"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-31 05:14:22"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-31 05:14:22"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 05:14:22"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 05:29:49"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 05:29:49"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-31 05:46:04"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-31 05:46:04"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 05:46:04"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 06:01:49"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 06:01:49"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-31 06:11:13"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-31 06:11:13"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 06:11:13"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 06:28:16"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 06:28:16"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-31 06:28:26"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-31 06:28:26"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 06:28:26"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 07:12:08"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 07:12:08"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-31 07:12:18"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-31 07:12:18"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 07:12:18"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 07:30:01"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-31 07:30:11"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-31 07:30:12"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 07:30:12"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 08:13:08"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 08:13:08"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-31 08:26:09"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-31 08:26:10"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 08:26:10"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 08:42:54"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 08:42:54"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-31 08:43:04"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-31 08:43:04"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 08:43:04"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 09:14:08"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 09:14:08"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-31 09:23:31"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-31 09:23:32"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 09:23:32"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 10:34:25"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 10:34:25"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-31 10:34:35"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-31 10:34:35"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 10:34:35"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 10:51:03"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 10:51:03"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-31 10:51:13"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-31 10:51:14"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 10:51:14"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 12:55:06"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-31 12:55:16"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-31 12:55:16"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 12:55:16"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 13:57:16"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-31 13:57:26"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-31 13:57:26"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 13:57:26"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 14:20:22"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-31 14:20:32"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-31 14:20:32"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 14:20:32"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 14:38:26"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-08-31 14:38:37"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-08-31 14:38:37"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 14:38:37"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-08-31 17:57:35"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-11-12 21:05:27"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-11-12 21:05:27"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-11-12 21:05:27"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-11-12 21:05:27"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-11-12 21:05:27"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-11-12 21:05:27"}
+{"level":"info","message":"::1 - - [12/Nov/2026:15:37:35 +0000] \"GET /health HTTP/1.1\" 200 102 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.9818\"","service":"mission100-api","timestamp":"2026-11-12 21:07:35"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-11-13 02:20:18"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-11-13 02:20:18"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-02.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-11-13 02:20:18"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-11-13 02:20:18"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-11-13 02:20:18"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-11-13 02:20:18"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-11-13 02:20:41"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-11-13 02:20:41"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-01.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-11-13 02:20:41"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-11-13 02:20:41"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-11-13 02:20:41"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-11-13 02:20:41"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-11-13 02:20:51"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-11-13 02:20:51"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-01.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-11-13 02:20:51"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-11-13 02:20:51"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-11-13 02:20:51"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-11-13 02:20:51"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-11-13 02:21:18"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-11-13 02:21:18"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-01.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-11-13 02:21:18"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-11-13 02:21:18"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-11-13 02:21:18"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-11-13 02:21:18"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-11-13 02:22:20"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-11-13 02:22:20"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-11-13 02:22:20"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-11-13 02:22:20"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-11-13 02:22:20"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-11-13 02:22:20"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-11-13 02:22:45"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-11-13 02:22:45"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-01.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-11-13 02:22:45"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-11-13 02:22:45"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-11-13 02:22:45"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-11-13 02:22:45"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-11-13 02:25:58"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-11-13 02:25:58"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-11-13 02:25:58"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-11-13 02:25:58"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-11-13 02:25:58"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-11-13 02:25:58"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-11-13 02:27:14"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-11-13 02:27:14"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-01.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-11-13 02:27:14"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-11-13 02:27:14"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-11-13 02:27:14"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-11-13 02:27:14"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-11-13 02:27:33"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-11-13 02:27:33"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-01.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-11-13 02:27:33"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-11-13 02:27:33"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-11-13 02:27:33"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-11-13 02:27:33"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-11-13 02:35:46"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-11-13 02:35:46"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-02.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-11-13 02:35:46"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-11-13 02:35:46"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-11-13 02:35:46"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-11-13 02:35:46"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-11-22 19:50:24"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-11-22 19:50:24"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-11-22 19:50:24"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-11-22 19:50:24"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-11-22 19:50:24"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-11-22 19:50:24"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-11-22 22:20:52"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-11-22 22:20:54"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-11-22 22:20:54"}
+{"level":"info","message":"Audit: LOGIN by 6b031ec1aa72a9a6e8c9a6d3","service":"mission100-api","timestamp":"2026-11-22 22:26:45"}
+{"level":"info","message":"User logged in: demo@mission100.com","service":"mission100-api","timestamp":"2026-11-22 22:26:45"}
+{"level":"info","message":"::1 - - [22/Nov/2026:16:56:45 +0000] \"POST /api/auth/login HTTP/1.1\" 200 1574 \"-\" \"Mozilla/5.0 (Windows NT; Windows NT 10.0; en-IN) WindowsPowerShell/5.1.26100.9818\"","service":"mission100-api","timestamp":"2026-11-22 22:26:45"}
+{"level":"info","message":"Audit: LOGIN by 6b031ec2aa72a9a6e8c9a6d9","service":"mission100-api","timestamp":"2026-11-22 22:31:07"}
+{"level":"info","message":"User logged in: patient@mission100.com","service":"mission100-api","timestamp":"2026-11-22 22:31:07"}
+{"level":"info","message":"::1 - - [22/Nov/2026:17:01:07 +0000] \"POST /api/auth/login HTTP/1.1\" 200 - \"http://localhost:5050/\" \"Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-11-22 22:31:07"}
+{"level":"info","message":"::1 - - [22/Nov/2026:17:01:09 +0000] \"GET /api/health/checkups HTTP/1.1\" 200 26 \"http://localhost:5050/\" \"Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-11-22 22:31:09"}
+{"level":"info","message":"::1 - - [22/Nov/2026:17:01:09 +0000] \"GET /api/doctors/search HTTP/1.1\" 200 - \"http://localhost:5050/\" \"Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-11-22 22:31:09"}
+{"level":"info","message":"::1 - - [22/Nov/2026:17:01:09 +0000] \"GET /api/appointments HTTP/1.1\" 200 26 \"http://localhost:5050/\" \"Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-11-22 22:31:09"}
+{"level":"info","message":"::1 - - [22/Nov/2026:17:01:09 +0000] \"GET /api/wellness/fitness HTTP/1.1\" 200 390 \"http://localhost:5050/\" \"Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-11-22 22:31:09"}
+{"level":"info","message":"::1 - - [22/Nov/2026:17:01:20 +0000] \"GET /api/appointments HTTP/1.1\" 304 - \"http://localhost:5050/\" \"Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-11-22 22:31:20"}
+{"level":"info","message":"::1 - - [22/Nov/2026:17:01:23 +0000] \"GET /api/content?page=1&limit=10 HTTP/1.1\" 200 - \"http://localhost:5050/\" \"Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-11-22 22:31:23"}
+{"level":"info","message":"Formatting Gemini Messages. Count: 1","service":"mission100-api","timestamp":"2026-11-22 22:31:48"}
+{"level":"info","message":"::1 - - [22/Nov/2026:17:01:50 +0000] \"POST /api/ai/chat HTTP/1.1\" 200 400 \"http://localhost:5050/\" \"Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-11-22 22:31:50"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-11-22 22:38:29"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-11-22 22:38:29"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-11-22 22:38:29"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-11-22 22:38:29"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-11-22 22:38:29"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-11-22 22:38:29"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-11-23 01:50:42"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-11-23 01:50:42"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-01.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-11-23 01:50:42"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-11-23 01:50:42"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-11-23 01:50:42"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-11-23 01:50:42"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-11-23 01:50:52"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-11-23 01:50:52"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-02.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-11-23 01:50:52"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-11-23 01:50:52"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-11-23 01:50:52"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-11-23 01:50:52"}
+{"level":"info","message":"::1 - - [22/Nov/2026:20:50:42 +0000] \"GET /api/auth/me HTTP/1.1\" 401 92 \"http://localhost:5050/\" \"Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-11-23 02:20:42"}
+{"level":"info","message":"::1 - - [22/Nov/2026:20:50:42 +0000] \"GET /api/appointments HTTP/1.1\" 401 92 \"http://localhost:5050/\" \"Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-11-23 02:20:42"}
+{"level":"info","message":"::1 - - [22/Nov/2026:20:50:42 +0000] \"GET /api/health/checkups HTTP/1.1\" 401 92 \"http://localhost:5050/\" \"Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-11-23 02:20:42"}
+{"level":"info","message":"::1 - - [22/Nov/2026:20:50:42 +0000] \"GET /api/wellness/fitness HTTP/1.1\" 401 92 \"http://localhost:5050/\" \"Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-11-23 02:20:42"}
+{"level":"info","message":"::1 - - [22/Nov/2026:20:50:42 +0000] \"GET /api/doctors/search HTTP/1.1\" 304 - \"http://localhost:5050/\" \"Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-11-23 02:20:42"}
+{"level":"info","message":"::1 - - [22/Nov/2026:20:50:43 +0000] \"POST /api/auth/refresh-token HTTP/1.1\" 200 534 \"http://localhost:5050/\" \"Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-11-23 02:20:43"}
+{"level":"info","message":"::1 - - [22/Nov/2026:20:50:43 +0000] \"POST /api/auth/refresh-token HTTP/1.1\" 401 50 \"http://localhost:5050/\" \"Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-11-23 02:20:43"}
+{"level":"info","message":"::1 - - [22/Nov/2026:20:50:43 +0000] \"POST /api/auth/refresh-token HTTP/1.1\" 401 50 \"http://localhost:5050/\" \"Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-11-23 02:20:43"}
+{"level":"info","message":"::1 - - [22/Nov/2026:20:50:43 +0000] \"POST /api/auth/refresh-token HTTP/1.1\" 401 50 \"http://localhost:5050/\" \"Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-11-23 02:20:43"}
+{"level":"info","message":"::1 - - [22/Nov/2026:20:50:43 +0000] \"GET /api/appointments HTTP/1.1\" 304 - \"http://localhost:5050/\" \"Mozilla/5.0 (Linux; Android 16; Pixel 10) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Mobile Safari/537.36\"","service":"mission100-api","timestamp":"2026-11-23 02:20:43"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-11-23 06:24:27"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-11-23 06:24:27"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-00.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-11-23 06:24:27"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-11-23 06:24:27"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-11-23 06:24:27"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-11-23 06:24:27"}
+{"level":"info","message":"🏥 MongoDB connected successfully (attempt 1)","service":"mission100-api","timestamp":"2026-11-23 08:33:24"}
+{"level":"info","message":"🔗 Database: mission100","service":"mission100-api","timestamp":"2026-11-23 08:33:24"}
+{"level":"info","message":"📡 Host: ac-nmtjzl6-shard-00-01.4rsdaiz.mongodb.net","service":"mission100-api","timestamp":"2026-11-23 08:33:24"}
+{"level":"info","message":"🏥 Mission100 API running on port 4000","service":"mission100-api","timestamp":"2026-11-23 08:33:24"}
+{"level":"info","message":"📋 Environment: production","service":"mission100-api","timestamp":"2026-11-23 08:33:24"}
+{"level":"info","message":"🔗 Health check: http://localhost:4000/health","service":"mission100-api","timestamp":"2026-11-23 08:33:24"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-11-23 08:46:25"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-11-23 08:46:25"}
+{"level":"warn","message":"MongoDB: Disconnected","service":"mission100-api","timestamp":"2026-11-23 10:05:42"}
+{"level":"info","message":"MongoDB: Connected","service":"mission100-api","timestamp":"2026-11-23 10:05:42"}
+{"level":"info","message":"MongoDB: Reconnected","service":"mission100-api","timestamp":"2026-11-23 10:05:42"}

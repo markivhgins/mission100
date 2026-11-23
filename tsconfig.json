@@ -1,0 +1,4 @@
+{
+  "compilerOptions": {},
+  "extends": "./packages/config/tsconfig.base.json"
+}

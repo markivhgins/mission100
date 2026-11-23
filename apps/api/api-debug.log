@@ -1,0 +1,232 @@
+
+> mission100@1.0.0 dev /Users/shivam/100Hospital
+> turbo dev
+
+• turbo 2.9.18
+
+   • Packages in scope: @mission100/admin, @mission100/api, @mission100/config, @mission100/doctor, @mission100/types, @mission100/utils, @mission100/validation, @mission100/web
+   • Running dev in 8 packages
+   • Remote caching disabled
+
+@mission100/admin:dev: cache bypass, force executing b8ca849034ef8edf
+@mission100/doctor:dev: cache bypass, force executing f881306aa61b8436
+@mission100/web:dev: cache bypass, force executing b395f6931a025a6f
+@mission100/api:dev: cache bypass, force executing ea4ff739fb1d2ea0
+@mission100/doctor:dev: 
+@mission100/doctor:dev: > @mission100/doctor@1.0.0 dev /Users/shivam/100Hospital/apps/doctor
+@mission100/doctor:dev: > vite --port 5174
+@mission100/doctor:dev: 
+@mission100/admin:dev: 
+@mission100/admin:dev: > @mission100/admin@1.0.0 dev /Users/shivam/100Hospital/apps/admin
+@mission100/admin:dev: > vite --port 5175
+@mission100/admin:dev: 
+@mission100/web:dev: 
+@mission100/web:dev: > @mission100/web@1.0.0 dev /Users/shivam/100Hospital/apps/web
+@mission100/web:dev: > vite --port 5173
+@mission100/web:dev: 
+@mission100/api:dev: 
+@mission100/api:dev: > @mission100/api@1.0.0 dev /Users/shivam/100Hospital/apps/api
+@mission100/api:dev: > tsx watch src/server.ts
+@mission100/api:dev: 
+@mission100/doctor:dev: Port 5174 is in use, trying another one...
+@mission100/doctor:dev: Port 5175 is in use, trying another one...
+@mission100/doctor:dev: Port 5176 is in use, trying another one...
+@mission100/doctor:dev: Port 5177 is in use, trying another one...
+@mission100/doctor:dev: Port 5178 is in use, trying another one...
+@mission100/doctor:dev: Port 5179 is in use, trying another one...
+@mission100/doctor:dev: Port 5180 is in use, trying another one...
+@mission100/doctor:dev: Port 5181 is in use, trying another one...
+@mission100/doctor:dev: Port 5182 is in use, trying another one...
+@mission100/doctor:dev: Port 5183 is in use, trying another one...
+@mission100/doctor:dev: Port 5184 is in use, trying another one...
+@mission100/doctor:dev: Port 5185 is in use, trying another one...
+@mission100/doctor:dev: Port 5186 is in use, trying another one...
+@mission100/doctor:dev: Port 5187 is in use, trying another one...
+@mission100/doctor:dev: 
+@mission100/doctor:dev:   VITE v6.4.3  ready in 949 ms
+@mission100/doctor:dev: 
+@mission100/doctor:dev:   ➜  Local:   http://localhost:5188/
+@mission100/doctor:dev:   ➜  Network: use --host to expose
+@mission100/admin:dev: Port 5175 is in use, trying another one...
+@mission100/web:dev: Port 5173 is in use, trying another one...
+@mission100/admin:dev: Port 5176 is in use, trying another one...
+@mission100/web:dev: Port 5174 is in use, trying another one...
+@mission100/admin:dev: Port 5177 is in use, trying another one...
+@mission100/web:dev: Port 5175 is in use, trying another one...
+@mission100/admin:dev: Port 5178 is in use, trying another one...
+@mission100/web:dev: Port 5176 is in use, trying another one...
+@mission100/admin:dev: Port 5179 is in use, trying another one...
+@mission100/admin:dev: Port 5180 is in use, trying another one...
+@mission100/web:dev: Port 5177 is in use, trying another one...
+@mission100/admin:dev: Port 5181 is in use, trying another one...
+@mission100/web:dev: Port 5178 is in use, trying another one...
+@mission100/web:dev: Port 5179 is in use, trying another one...
+@mission100/admin:dev: Port 5182 is in use, trying another one...
+@mission100/web:dev: Port 5180 is in use, trying another one...
+@mission100/admin:dev: Port 5183 is in use, trying another one...
+@mission100/web:dev: Port 5181 is in use, trying another one...
+@mission100/admin:dev: Port 5184 is in use, trying another one...
+@mission100/admin:dev: Port 5185 is in use, trying another one...
+@mission100/web:dev: Port 5182 is in use, trying another one...
+@mission100/web:dev: Port 5183 is in use, trying another one...
+@mission100/admin:dev: Port 5186 is in use, trying another one...
+@mission100/web:dev: Port 5184 is in use, trying another one...
+@mission100/admin:dev: Port 5187 is in use, trying another one...
+@mission100/admin:dev: Port 5188 is in use, trying another one...
+@mission100/web:dev: Port 5185 is in use, trying another one...
+@mission100/web:dev: Port 5186 is in use, trying another one...
+@mission100/web:dev: Port 5187 is in use, trying another one...
+@mission100/web:dev: Port 5188 is in use, trying another one...
+@mission100/web:dev: Port 5189 is in use, trying another one...
+@mission100/admin:dev: 
+@mission100/admin:dev:   VITE v6.4.3  ready in 960 ms
+@mission100/admin:dev: 
+@mission100/admin:dev:   ➜  Local:   http://localhost:5189/
+@mission100/admin:dev:   ➜  Network: use --host to expose
+@mission100/web:dev: 
+@mission100/web:dev:   VITE v6.4.3  ready in 960 ms
+@mission100/web:dev: 
+@mission100/web:dev:   ➜  Local:   http://localhost:5190/
+@mission100/web:dev:   ➜  Network: use --host to expose
+@mission100/api:dev: (node:18393) [MONGOOSE] Warning: Duplicate schema index on {"email":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+@mission100/api:dev: (Use `node --trace-warnings ...` to show where the warning was created)
+@mission100/api:dev: (node:18393) [MONGOOSE] Warning: Duplicate schema index on {"phone":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+@mission100/api:dev: (node:18393) [MONGOOSE] Warning: Duplicate schema index on {"googleId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+@mission100/api:dev: (node:18393) [MONGOOSE] Warning: Duplicate schema index on {"appleId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+@mission100/api:dev: (node:18393) [MONGOOSE] Warning: Duplicate schema index on {"userId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+@mission100/api:dev: (node:18393) [MONGOOSE] Warning: Duplicate schema index on {"registrationNumber":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+@mission100/api:dev: (node:18393) [MONGOOSE] Warning: Duplicate schema index on {"shareToken":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+@mission100/api:dev: (node:18393) [MONGOOSE] Warning: Duplicate schema index on {"appointmentId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+@mission100/api:dev: (node:18393) [MONGOOSE] Warning: Duplicate schema index on {"consultationId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+@mission100/api:dev: (node:18393) [MONGOOSE] Warning: Duplicate schema index on {"appointmentId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+@mission100/api:dev: (node:18393) [MONGOOSE] Warning: Duplicate schema index on {"razorpayOrderId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+@mission100/api:dev: (node:18393) [MONGOOSE] Warning: Duplicate schema index on {"consultationId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+@mission100/api:dev: (node:18393) [MONGOOSE] Warning: Duplicate schema index on {"userId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+@mission100/api:dev: (node:18393) [MONGOOSE] Warning: Duplicate schema index on {"userId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+@mission100/api:dev: (node:18393) [MONGOOSE] Warning: Duplicate schema index on {"token":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+@mission100/api:dev: (node:18393) [MONGOOSE] Warning: Duplicate schema index on {"appointmentId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+@mission100/api:dev: 2026-07-16 00:56:24 [[32minfo[39m]: 🏥 MongoDB connected successfully (attempt 1)
+@mission100/api:dev: 2026-07-16 00:56:24 [[32minfo[39m]: 🔗 Database: mission100
+@mission100/api:dev: 2026-07-16 00:56:24 [[32minfo[39m]: 📡 Host: localhost
+@mission100/api:dev: 2026-07-16 00:56:24 [[32minfo[39m]: 🏥 Mission100 API running on port 4000
+@mission100/api:dev: 2026-07-16 00:56:24 [[32minfo[39m]: 📋 Environment: development
+@mission100/api:dev: 2026-07-16 00:56:24 [[32minfo[39m]: 🔗 Health check: http://localhost:4000/health
+@mission100/api:dev: 2026-07-16 00:57:57 [[32minfo[39m]: ::1 - - [15/Jul/2026:19:27:57 +0000] "GET /api/users/medical-history HTTP/1.1" 304 - "http://localhost:49409/" "Mozilla/5.0 (Linux; Android 15; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Mobile Safari/537.36"
+@mission100/api:dev: 2026-07-16 01:01:04 [[32minfo[39m]: Audit: LOGIN by 6a2d096690abdcf763fe7bf0
+@mission100/api:dev: 2026-07-16 01:01:04 [[32minfo[39m]: User logged in: patient@mission100.health
+@mission100/api:dev: 2026-07-16 01:01:04 [[32minfo[39m]: ::1 - - [15/Jul/2026:19:31:04 +0000] "POST /api/auth/login HTTP/1.1" 200 1009 "http://localhost:49409/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 01:01:04 [[32minfo[39m]: ::1 - - [15/Jul/2026:19:31:04 +0000] "GET /api/appointments HTTP/1.1" 200 - "http://localhost:49409/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 01:01:04 [[32minfo[39m]: ::1 - - [15/Jul/2026:19:31:04 +0000] "GET /api/doctors/search HTTP/1.1" 200 - "http://localhost:49409/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 01:01:08 [[32minfo[39m]: ::1 - - [15/Jul/2026:19:31:08 +0000] "GET /api/users/profile HTTP/1.1" 200 391 "http://localhost:49409/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 01:01:09 [[32minfo[39m]: ::1 - - [15/Jul/2026:19:31:09 +0000] "GET /api/users/medical-history HTTP/1.1" 200 199 "http://localhost:49409/" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 01:01:12 [[32minfo[39m]: ::1 - - [15/Jul/2026:19:31:12 +0000] "GET /api/users/medical-history/6a57dc0d94b7ca29511cfc66/file?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMmQwOTY2OTBhYmRjZjc2M2ZlN2JmMCIsImVtYWlsIjoicGF0aWVudEBtaXNzaW9uMTAwLmhlYWx0aCIsInJvbGUiOiJQQVRJRU5UIiwiaWF0IjoxNzg0MTQzODY0LCJleHAiOjE3ODQxNDQ3NjR9.kOX8hHud3z1Jj6hX59dLUv-bbOq4JqcKmXxFe3Cny1Y HTTP/1.1" 200 75244 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 01:01:12 [[32minfo[39m]: ::1 - - [15/Jul/2026:19:31:12 +0000] "GET /favicon.ico HTTP/1.1" 404 60 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 01:01:16 [[32minfo[39m]: ::1 - - [15/Jul/2026:19:31:16 +0000] "GET /api/users/medical-history/6a57dc0d94b7ca29511cfc66/file?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMmQwOTY2OTBhYmRjZjc2M2ZlN2JmMCIsImVtYWlsIjoicGF0aWVudEBtaXNzaW9uMTAwLmhlYWx0aCIsInJvbGUiOiJQQVRJRU5UIiwiaWF0IjoxNzg0MTQzODY0LCJleHAiOjE3ODQxNDQ3NjR9.kOX8hHud3z1Jj6hX59dLUv-bbOq4JqcKmXxFe3Cny1Y HTTP/1.1" 304 - "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 02:06:05 [[33mwarn[39m]: MongoDB: Disconnected
+@mission100/api:dev: 2026-07-16 02:23:17 [[32minfo[39m]: MongoDB: Connected
+@mission100/api:dev: 2026-07-16 02:23:17 [[32minfo[39m]: MongoDB: Reconnected
+@mission100/api:dev: 2026-07-16 02:40:18 [[33mwarn[39m]: MongoDB: Disconnected
+@mission100/api:dev: 2026-07-16 03:02:32 [[32minfo[39m]: MongoDB: Connected
+@mission100/api:dev: 2026-07-16 03:02:32 [[32minfo[39m]: MongoDB: Reconnected
+@mission100/api:dev: 2026-07-16 03:19:51 [[33mwarn[39m]: MongoDB: Disconnected
+@mission100/api:dev: 2026-07-16 03:35:09 [[32minfo[39m]: MongoDB: Connected
+@mission100/api:dev: 2026-07-16 03:35:09 [[32minfo[39m]: MongoDB: Reconnected
+@mission100/api:dev: 2026-07-16 04:06:23 [[33mwarn[39m]: MongoDB: Disconnected
+@mission100/api:dev: 2026-07-16 04:23:50 [[32minfo[39m]: MongoDB: Connected
+@mission100/api:dev: 2026-07-16 04:23:50 [[32minfo[39m]: MongoDB: Reconnected
+@mission100/api:dev: 2026-07-16 04:59:15 [[33mwarn[39m]: MongoDB: Disconnected
+@mission100/api:dev: 2026-07-16 05:16:11 [[32minfo[39m]: MongoDB: Connected
+@mission100/api:dev: 2026-07-16 05:16:11 [[32minfo[39m]: MongoDB: Reconnected
+@mission100/api:dev: 2026-07-16 05:45:50 [[33mwarn[39m]: MongoDB: Disconnected
+@mission100/api:dev: 2026-07-16 06:03:05 [[32minfo[39m]: MongoDB: Connected
+@mission100/api:dev: 2026-07-16 06:03:05 [[32minfo[39m]: MongoDB: Reconnected
+@mission100/api:dev: 2026-07-16 06:37:00 [[33mwarn[39m]: MongoDB: Disconnected
+@mission100/api:dev: 2026-07-16 06:53:55 [[32minfo[39m]: MongoDB: Connected
+@mission100/api:dev: 2026-07-16 06:53:55 [[32minfo[39m]: MongoDB: Reconnected
+@mission100/api:dev: 2026-07-16 07:26:16 [[33mwarn[39m]: MongoDB: Disconnected
+@mission100/api:dev: 2026-07-16 07:43:16 [[32minfo[39m]: MongoDB: Connected
+@mission100/api:dev: 2026-07-16 07:43:16 [[32minfo[39m]: MongoDB: Reconnected
+@mission100/api:dev: 2026-07-16 08:17:56 [[33mwarn[39m]: MongoDB: Disconnected
+@mission100/api:dev: 2026-07-16 08:25:34 [[32minfo[39m]: MongoDB: Connected
+@mission100/api:dev: 2026-07-16 08:25:34 [[32minfo[39m]: MongoDB: Reconnected
+@mission100/api:dev: 2026-07-16 08:42:17 [[33mwarn[39m]: MongoDB: Disconnected
+@mission100/api:dev: 2026-07-16 08:54:56 [[32minfo[39m]: MongoDB: Connected
+@mission100/api:dev: 2026-07-16 08:54:56 [[32minfo[39m]: MongoDB: Reconnected
+@mission100/api:dev: 2026-07-16 09:11:13 [[33mwarn[39m]: MongoDB: Disconnected
+@mission100/api:dev: 2026-07-16 09:29:07 [[32minfo[39m]: MongoDB: Connected
+@mission100/api:dev: 2026-07-16 09:29:07 [[32minfo[39m]: MongoDB: Reconnected
+@mission100/api:dev: 2026-07-16 11:20:25 [[33mwarn[39m]: MongoDB: Disconnected
+@mission100/api:dev: 2026-07-16 11:47:19 [[32minfo[39m]: MongoDB: Connected
+@mission100/api:dev: 2026-07-16 11:47:19 [[32minfo[39m]: MongoDB: Reconnected
+@mission100/api:dev: 2026-07-16 12:25:43 [[33mwarn[39m]: MongoDB: Disconnected
+@mission100/api:dev: 2026-07-16 12:25:53 [[32minfo[39m]: MongoDB: Connected
+@mission100/api:dev: 2026-07-16 12:25:53 [[32minfo[39m]: MongoDB: Reconnected
+@mission100/api:dev: 2026-07-16 12:41:14 [[31merror[39m]: POST /api/auth/login - Invalid email or password. {"service":"mission100-api","error":"AppError: Invalid email or password.\n    at Object.loginUser (/Users/shivam/100Hospital/apps/api/src/services/auth.service.ts:69:15)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async login (/Users/shivam/100Hospital/apps/api/src/modules/auth/auth.controller.ts:35:20)","ip":"::1"}
+@mission100/api:dev: 2026-07-16 12:41:14 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:11:14 +0000] "POST /api/auth/login HTTP/1.1" 400 54 "http://localhost:5175/login" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:41:29 [[32minfo[39m]: Audit: LOGIN by 6a57d62e7edbb3fbca525f71
+@mission100/api:dev: 2026-07-16 12:41:29 [[32minfo[39m]: User logged in: admin@mission100.health
+@mission100/api:dev: 2026-07-16 12:41:29 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:11:29 +0000] "POST /api/auth/login HTTP/1.1" 200 945 "http://localhost:5175/login" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:41:29 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:11:29 +0000] "GET /api/admin/reports/revenue?months=6 HTTP/1.1" 200 95 "http://localhost:5175/dashboard" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:41:29 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:11:29 +0000] "GET /api/admin/reports/revenue?months=6 HTTP/1.1" 200 95 "http://localhost:5175/dashboard" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:41:30 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:11:30 +0000] "GET /api/admin/dashboard HTTP/1.1" 200 - "http://localhost:5175/dashboard" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:41:30 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:11:30 +0000] "GET /api/admin/dashboard HTTP/1.1" 200 - "http://localhost:5175/dashboard" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:42:19 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:12:19 +0000] "GET /api/admin/users?page=1&limit=20 HTTP/1.1" 200 - "http://localhost:5175/users" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:42:19 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:12:19 +0000] "GET /api/admin/users?page=1&limit=20 HTTP/1.1" 200 - "http://localhost:5175/users" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:42:38 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:12:38 +0000] "GET /api/admin/doctors?page=1&limit=20 HTTP/1.1" 200 - "http://localhost:5175/doctors" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:42:38 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:12:38 +0000] "GET /api/admin/doctors?page=1&limit=20 HTTP/1.1" 200 - "http://localhost:5175/doctors" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:42:42 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:12:42 +0000] "GET /api/admin/appointments?page=1&limit=20 HTTP/1.1" 200 - "http://localhost:5175/appointments" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:42:42 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:12:42 +0000] "GET /api/admin/appointments?page=1&limit=20 HTTP/1.1" 200 - "http://localhost:5175/appointments" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:42:45 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:12:45 +0000] "GET /api/admin/payments?page=1&limit=20 HTTP/1.1" 200 - "http://localhost:5175/payments" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:42:45 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:12:45 +0000] "GET /api/admin/payments?page=1&limit=20 HTTP/1.1" 200 - "http://localhost:5175/payments" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:42:51 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:12:51 +0000] "GET /api/content?limit=20 HTTP/1.1" 200 - "http://localhost:5175/content" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:42:51 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:12:51 +0000] "GET /api/content?limit=20 HTTP/1.1" 200 - "http://localhost:5175/content" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:42:52 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:12:52 +0000] "GET /api/admin/ai-logs?page=1&limit=20 HTTP/1.1" 200 - "http://localhost:5175/ai-logs" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:42:52 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:12:52 +0000] "GET /api/admin/ai-logs?page=1&limit=20 HTTP/1.1" 200 - "http://localhost:5175/ai-logs" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:42:56 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:12:56 +0000] "GET /api/admin/audit-logs?page=1&limit=50 HTTP/1.1" 200 - "http://localhost:5175/audit" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:42:56 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:12:56 +0000] "GET /api/admin/audit-logs?page=1&limit=50 HTTP/1.1" 200 - "http://localhost:5175/audit" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:43:03 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:13:03 +0000] "GET /api/admin/reports/revenue?months=6 HTTP/1.1" 200 95 "http://localhost:5175/dashboard" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:43:03 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:13:03 +0000] "GET /api/admin/reports/revenue?months=6 HTTP/1.1" 200 95 "http://localhost:5175/dashboard" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:43:03 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:13:03 +0000] "GET /api/admin/dashboard HTTP/1.1" 200 - "http://localhost:5175/dashboard" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:43:03 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:13:03 +0000] "GET /api/admin/dashboard HTTP/1.1" 200 - "http://localhost:5175/dashboard" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:43:29 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:13:29 +0000] "GET /api/admin/users?page=1&limit=20 HTTP/1.1" 200 - "http://localhost:5175/users" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:43:29 [[32minfo[39m]: ::1 - - [16/Jul/2026:07:13:29 +0000] "GET /api/admin/users?page=1&limit=20 HTTP/1.1" 200 - "http://localhost:5175/users" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/150.0.0.0 Safari/537.36"
+@mission100/api:dev: 2026-07-16 12:50:47 [[32minfo[39m]: SIGINT received. Starting graceful shutdown...
+@mission100/api:dev: 2026-07-16 12:50:47 [[32minfo[39m]: HTTP server closed.
+@mission100/api:dev: 2026-07-16 12:50:47 [[33mwarn[39m]: MongoDB: Disconnected
+@mission100/api:dev: 2026-07-16 12:50:47 [[32minfo[39m]: MongoDB connection closed.
+@mission100/api:dev: 2026-07-16 12:50:47 [[32minfo[39m]: Database connection closed.
+ ERROR  @mission100/admin#dev: command (/Users/shivam/100Hospital/apps/admin) /Users/shivam/Library/pnpm/store/v11/links/@/pnpm/9.15.0/dabcd8222099706e9d5613e2bbde82a6ffe5e77c8ba18b78fcd77c3eac869433/bin/pnpm run dev exited (137)
+ ERROR  @mission100/doctor#dev: command (/Users/shivam/100Hospital/apps/doctor) /Users/shivam/Library/pnpm/store/v11/links/@/pnpm/9.15.0/dabcd8222099706e9d5613e2bbde82a6ffe5e77c8ba18b78fcd77c3eac869433/bin/pnpm run dev exited (137)
+ ERROR  @mission100/web#dev: command (/Users/shivam/100Hospital/apps/web) /Users/shivam/Library/pnpm/store/v11/links/@/pnpm/9.15.0/dabcd8222099706e9d5613e2bbde82a6ffe5e77c8ba18b78fcd77c3eac869433/bin/pnpm run dev exited (137)
+
+ Tasks:    0 successful, 4 total
+Cached:    0 cached, 4 total
+  Time:    11h54m27.227s 
+Failed:    @mission100/admin#dev, @mission100/doctor#dev, @mission100/web#dev
+
+ ERROR  run failed: command  exited (137)
+ ELIFECYCLE  Command failed with exit code 137.
+                                                                                                                                                                                                                                                              @mission100/api:dev: 12:50:47 PM [tsx] Previous process hasn't exited yet. Force killing...
+ ERROR  @mission100/web#dev: command (/Users/shivam/100Hospital/apps/web) /Users/shivam/Library/pnpm/store/v11/links/@/pnpm/9.15.0/dabcd8222099706e9d5613e2bbde82a6ffe5e77c8ba18b78fcd77c3eac869433/bin/pnpm run dev exited (137)
+ ERROR  @mission100/doctor#dev: command (/Users/shivam/100Hospital/apps/doctor) /Users/shivam/Library/pnpm/store/v11/links/@/pnpm/9.15.0/dabcd8222099706e9d5613e2bbde82a6ffe5e77c8ba18b78fcd77c3eac869433/bin/pnpm run dev exited (137)
+ ERROR  @mission100/admin#dev: command (/Users/shivam/100Hospital/apps/admin) /Users/shivam/Library/pnpm/store/v11/links/@/pnpm/9.15.0/dabcd8222099706e9d5613e2bbde82a6ffe5e77c8ba18b78fcd77c3eac869433/bin/pnpm run dev exited (137)
+
+ Tasks:    0 successful, 4 total
+Cached:    0 cached, 4 total
+  Time:    12h3m33.379s 
+Failed:    @mission100/admin#dev, @mission100/doctor#dev, @mission100/web#dev
+
+ ERROR  run failed: command  exited (137)
+ ELIFECYCLE  Command failed with exit code 137.
+asn't exited yet. Force killing...
+@mission100/api:dev: 12:50:47 PM [tsx] Previous process hasn't exited yet. Force killing...
+ ERROR  @mission100/web#dev: command (/Users/shivam/100Hospital/apps/web) /Users/shivam/Library/pnpm/store/v11/links/@/pnpm/9.15.0/dabcd8222099706e9d5613e2bbde82a6ffe5e77c8ba18b78fcd77c3eac869433/bin/pnpm run dev exited (137)
+ ERROR  @mission100/doctor#dev: command (/Users/shivam/100Hospital/apps/doctor) /Users/shivam/Library/pnpm/store/v11/links/@/pnpm/9.15.0/dabcd8222099706e9d5613e2bbde82a6ffe5e77c8ba18b78fcd77c3eac869433/bin/pnpm run dev exited (137)
+
+ Tasks:    0 successful, 4 total
+Cached:    0 cached, 4 total
+  Time:    12h16m32.931s 
+Failed:    @mission100/doctor#dev, @mission100/web#dev
+
+ ERROR  run failed: command  exited (137)
+ ELIFECYCLE  Command failed with exit code 137.

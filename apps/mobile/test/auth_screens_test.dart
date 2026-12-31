@@ -36,7 +36,7 @@ void main() {
     expect(find.text('Back'), findsOneWidget);
     expect(find.text('Welcome Back'), findsOneWidget);
     expect(find.text('Sign In'), findsOneWidget);
-    expect(find.text('Demo Auto-Fill'), findsOneWidget);
+    expect(find.text('Demo Auto-Fill'), findsNothing);
     expect(find.text('Google'), findsOneWidget);
     expect(find.text('Phone OTP'), findsOneWidget);
     expect(find.text('Sign Up'), findsOneWidget);

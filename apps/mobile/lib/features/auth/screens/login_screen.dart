@@ -398,53 +398,25 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         ),
                         const SizedBox(height: 8),
 
-                        // Demo Fill + Forgot Password row
-                        Wrap(
-                          alignment: WrapAlignment.spaceBetween,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          spacing: 8,
-                          runSpacing: 6,
-                          children: [
-                            InkWell(
-                              onTap: () {
-                                _emailController.text = 'demo@mission100.com';
-                                _passwordController.text = 'Password@123';
-                              },
-                              borderRadius: BorderRadius.circular(8),
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFFECFDF5),
-                                  borderRadius: BorderRadius.circular(8),
-                                  border: Border.all(color: const Color(0xFFA7F3D0)),
-                                ),
-                                child: const Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(Icons.flash_on_rounded, color: Color(0xFF059669), size: 14),
-                                    SizedBox(width: 4),
-                                    Text('Demo Auto-Fill', style: TextStyle(color: Color(0xFF059669), fontSize: 11.5, fontWeight: FontWeight.w800)),
-                                  ],
-                                ),
-                              ),
+                        // Forgot Password row
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: TextButton(
+                            onPressed: () {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                const SnackBar(content: Text('Use Phone OTP or Google Sign-In, or contact support to reset your password.')),
+                              );
+                            },
+                            style: TextButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                              minimumSize: Size.zero,
+                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                             ),
-                            TextButton(
-                              onPressed: () {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(content: Text('Use Demo Auto-Fill or Phone OTP to sign in quickly.')),
-                                );
-                              },
-                              style: TextButton.styleFrom(
-                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                minimumSize: Size.zero,
-                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                              ),
-                              child: const Text(
-                                'Forgot password?',
-                                style: TextStyle(color: Color(0xFF059669), fontSize: 12, fontWeight: FontWeight.w700),
-                              ),
+                            child: const Text(
+                              'Forgot password?',
+                              style: TextStyle(color: Color(0xFF059669), fontSize: 12, fontWeight: FontWeight.w700),
                             ),
-                          ],
+                          ),
                         ),
                         const SizedBox(height: 14),
 

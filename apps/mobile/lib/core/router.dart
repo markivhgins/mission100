@@ -17,6 +17,7 @@ import '../features/consultations/screens/booking_screen.dart';
 import '../features/records/screens/medical_records_screen.dart';
 import '../features/records/screens/prescription_screen.dart';
 import '../features/records/screens/wellness_dashboard_screen.dart';
+import '../features/fitness/screens/fitness_hub_screen.dart';
 import '../features/dashboard/screens/checkups_screen.dart';
 import '../features/dashboard/screens/test_detail_screen.dart';
 import '../features/dashboard/screens/service_detail_screen.dart';
@@ -65,6 +66,7 @@ const _publicRoutes = [
   '/test_detail',
   '/service_detail',
   '/doctor_detail',
+  '/fitness',
 ];
 
 SharedPreferences? _cachedPrefs;
@@ -160,6 +162,10 @@ final router = GoRouter(
     GoRoute(
       path: '/wellness',
       builder: (context, state) => const WellnessDashboardScreen(),
+    ),
+    GoRoute(
+      path: '/fitness',
+      builder: (context, state) => const FitnessHubScreen(),
     ),
     GoRoute(
       path: '/medicine',

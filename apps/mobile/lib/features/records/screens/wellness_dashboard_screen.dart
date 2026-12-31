@@ -129,7 +129,11 @@ class _WellnessDashboardScreenState extends State<WellnessDashboardScreen> {
   Widget _buildModuleCard(BuildContext context, String title, String icon, String desc, String route, MaterialColor color) {
     return InkWell(
       onTap: () {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Wellness module "$title" is coming soon!')));
+        if (route == '/fitness') {
+          context.push('/fitness');
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Wellness module "$title" is coming soon!')));
+        }
       },
       child: Container(
         margin: const EdgeInsets.only(bottom: 16),

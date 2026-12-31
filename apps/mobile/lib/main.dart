@@ -50,13 +50,17 @@ class _Mission100AppState extends ConsumerState<Mission100App> {
   }
 
   Future<void> _requestPermissions() async {
-    // Request location permission as soon as the app opens
+    // Request location, activity recognition (step sensor), and notification permissions on mobile
     try {
       if (!kIsWeb) {
-        await Permission.locationWhenInUse.request();
+        await [
+          Permission.locationWhenInUse,
+          Permission.activityRecognition,
+          Permission.notification,
+        ].request();
       }
     } catch (e) {
-      debugPrint('Error requesting location permission: $e');
+      debugPrint('Error requesting startup permissions: $e');
     }
   }
 

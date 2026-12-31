@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../auth/providers/auth_provider.dart';
+import '../../fitness/providers/fitness_provider.dart';
 import '../../../core/network/api_client.dart';
 import 'package:dio/dio.dart';
 import 'package:geolocator/geolocator.dart';
@@ -147,6 +148,21 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   }
 
 
+
+  String? _cachedAvatarUrl;
+  ImageProvider? _cachedAvatarImage;
+
+  ImageProvider? _getAvatarProvider(String? avatarUrl) {
+    if (avatarUrl == null || avatarUrl.isEmpty) return null;
+    if (_cachedAvatarUrl == avatarUrl && _cachedAvatarImage != null) {
+      return _cachedAvatarImage;
+    }
+    _cachedAvatarUrl = avatarUrl;
+    _cachedAvatarImage = avatarUrl.startsWith('data:image')
+        ? MemoryImage(base64Decode(avatarUrl.split(',').last)) as ImageProvider
+        : NetworkImage(avatarUrl);
+    return _cachedAvatarImage;
+  }
 
   static const Map<String, String> _doctorAssets = {
     'souvik':   'assets/souvik.jpeg',
@@ -865,9 +881,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                                 ],
                                 image: avatarUrl != null
                                     ? DecorationImage(
-                                        image: avatarUrl.startsWith('data:image')
-                                            ? MemoryImage(base64Decode(avatarUrl.split(',').last)) as ImageProvider
-                                            : NetworkImage(avatarUrl),
+                                        image: _getAvatarProvider(avatarUrl)!,
                                         fit: BoxFit.cover,
                                       )
                                     : null,
@@ -1080,14 +1094,15 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Column(
                   children: [
-                    Container(
-                      height: 220,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(24),
-                        boxShadow: const [BoxShadow(color: Color(0x1A000000), blurRadius: 20, offset: Offset(0, 8))],
-                      ),
-                      clipBehavior: Clip.antiAlias,
-                      child: PageView.builder(
+                    RepaintBoundary(
+                      child: Container(
+                        height: 220,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(24),
+                          boxShadow: const [BoxShadow(color: Color(0x1A000000), blurRadius: 20, offset: Offset(0, 8))],
+                        ),
+                        clipBehavior: Clip.antiAlias,
+                        child: PageView.builder(
                         controller: _pageController,
                         onPageChanged: (idx) => setState(() => _currentSlide = idx),
                         itemCount: _heroSlides.length,
@@ -1168,6 +1183,7 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                           );
                         },
                       ),
+                    ),
                     ),
                     const SizedBox(height: 16),
                     Row(
@@ -2547,8 +2563,9 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
   }
 
   Widget _buildDailyVitalsWidget() {
-    final double stepsProgress = (_steps / 10000).clamp(0.0, 1.0);
-    final int waterMl = _waterCups * 250;
+    final int displayCups = _waterCups.clamp(0, 8);
+    final bool waterGoalCompleted = displayCups >= 8;
+    final int waterMl = displayCups * 250;
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
@@ -2580,127 +2597,112 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
                     Text('Daily Health Activity', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w900, color: Color(0xFF0F172A))),
                   ],
                 ),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(color: const Color(0xFFF1F5F9), borderRadius: BorderRadius.circular(12)),
-                  child: const Text('Today', style: TextStyle(color: Color(0xFF475569), fontWeight: FontWeight.bold, fontSize: 11)),
+                InkWell(
+                  onTap: () => context.push('/fitness'),
+                  borderRadius: BorderRadius.circular(14),
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                    decoration: BoxDecoration(
+                      gradient: const LinearGradient(colors: [Color(0xFF10B981), Color(0xFF059669)]),
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: const Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text('Fitness Hub', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 11)),
+                        SizedBox(width: 4),
+                        Icon(Icons.arrow_forward_rounded, color: Colors.white, size: 13),
+                      ],
+                    ),
+                  ),
                 ),
               ],
             ),
             const SizedBox(height: 16),
 
-            // Item 1: Steps Goal Row (Interactive)
-            Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                color: const Color(0xFFF8FAFC),
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFF1F5F9)),
-              ),
-              child: Column(
-                children: [
-                  Row(
+            // Item 1: Steps Goal Row (Scoped Consumer to prevent full-dashboard rebuilds)
+            Consumer(
+              builder: (context, ref, _) {
+                final fitnessState = ref.watch(fitnessProvider);
+                final int liveSteps = fitnessState.steps > _steps ? fitnessState.steps : _steps;
+                final int stepGoal = fitnessState.stepGoal > 0 ? fitnessState.stepGoal : 8000;
+                final double stepsProgress = (liveSteps / stepGoal).clamp(0.0, 1.0);
+                return Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFF8FAFC),
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: const Color(0xFFF1F5F9)),
+                  ),
+                  child: Column(
                     children: [
-                      Container(
-                        padding: const EdgeInsets.all(10),
-                        decoration: BoxDecoration(color: const Color(0xFFDCFCE7), borderRadius: BorderRadius.circular(12)),
-                        child: const Icon(Icons.directions_walk_rounded, color: Color(0xFF16A34A), size: 22),
-                      ),
-                      const SizedBox(width: 14),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(10),
+                            decoration: BoxDecoration(color: const Color(0xFFDCFCE7), borderRadius: BorderRadius.circular(12)),
+                            child: const Icon(Icons.directions_walk_rounded, color: Color(0xFF16A34A), size: 22),
+                          ),
+                          const SizedBox(width: 14),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const Text('Steps Walked', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: Color(0xFF1E293B))),
-                                Text('$_steps / 10,000', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14, color: Color(0xFF16A34A))),
-                              ],
-                            ),
-                            const SizedBox(height: 6),
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(4),
-                              child: LinearProgressIndicator(
-                                value: stepsProgress,
-                                minHeight: 6,
-                                backgroundColor: const Color(0xFFE2E8F0),
-                                valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF16A34A)),
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Expanded(
-                                  child: Text('${(stepsProgress * 100).toInt()}% Goal • ~${(_steps * 0.04).toInt()} kcal', overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.grey.shade600, fontSize: 11, fontWeight: FontWeight.w600)),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    const Text('Steps Walked', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14, color: Color(0xFF1E293B))),
+                                    Text('$liveSteps / $stepGoal', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 14, color: Color(0xFF16A34A))),
+                                  ],
                                 ),
-                                const SizedBox(width: 6),
-                                InkWell(
-                                  onTap: () {
-                                    showDialog(
-                                      context: context,
-                                      builder: (context) {
-                                        final TextEditingController stepsController = TextEditingController();
-                                        return AlertDialog(
-                                          title: const Text('Add Steps'),
-                                          content: TextField(
-                                            controller: stepsController,
-                                            keyboardType: TextInputType.number,
-                                            decoration: const InputDecoration(
-                                              hintText: 'Enter number of steps',
-                                            ),
-                                          ),
-                                          actions: [
-                                            TextButton(
-                                              onPressed: () => Navigator.pop(context),
-                                              child: const Text('Cancel'),
-                                            ),
-                                            ElevatedButton(
-                                              onPressed: () {
-                                                final int? newSteps = int.tryParse(stepsController.text);
-                                                if (newSteps != null && newSteps > 0) {
-                                                  setState(() {
-                                                    _steps += newSteps;
-                                                  });
-                                                  _saveVitals(steps: _steps);
-                                                  Navigator.pop(context);
-                                                  ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                                                  ScaffoldMessenger.of(context).showSnackBar(
-                                                    SnackBar(content: Text('👟 Logged +$newSteps Steps! (Total: $_steps steps)')),
-                                                  );
-                                                } else {
-                                                  Navigator.pop(context);
-                                                }
-                                              },
-                                              child: const Text('Add'),
-                                            ),
-                                          ],
-                                        );
-                                      },
-                                    );
-                                  },
-                                  child: Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                                    decoration: BoxDecoration(color: const Color(0xFF16A34A), borderRadius: BorderRadius.circular(8)),
-                                    child: const Row(
-                                      children: [
-                                        Icon(Icons.add, color: Colors.white, size: 12),
-                                        SizedBox(width: 2),
-                                        Text('Add Steps', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 11)),
-                                      ],
-                                    ),
+                                const SizedBox(height: 6),
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(4),
+                                  child: LinearProgressIndicator(
+                                    value: stepsProgress,
+                                    minHeight: 6,
+                                    backgroundColor: const Color(0xFFE2E8F0),
+                                    valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF16A34A)),
                                   ),
                                 ),
+                                const SizedBox(height: 8),
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        '${(stepsProgress * 100).toInt()}% Goal • ~${(liveSteps * 0.04).toInt()} Est. kcal • ${fitnessState.sensorAvailable ? 'Phone Sensor Active' : 'Sensor / GPS Hub'}',
+                                        overflow: TextOverflow.ellipsis,
+                                        style: TextStyle(color: Colors.grey.shade600, fontSize: 11, fontWeight: FontWeight.w600),
+                                      ),
+                                    ),
+                                    const SizedBox(width: 6),
+                                    InkWell(
+                                      onTap: () => context.push('/fitness'),
+                                      borderRadius: BorderRadius.circular(8),
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                                        decoration: BoxDecoration(color: const Color(0xFF16A34A), borderRadius: BorderRadius.circular(8)),
+                                        child: Row(
+                                          children: [
+                                            Icon(fitnessState.sensorAvailable ? Icons.sensors_rounded : Icons.directions_run_rounded, color: Colors.white, size: 12),
+                                            const SizedBox(width: 4),
+                                            Text(fitnessState.sensorAvailable ? 'Sensor Live' : 'Track', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 11)),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ],
                             ),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     ],
                   ),
-                ],
-              ),
+                );
+              },
             ),
             const SizedBox(height: 12),
 
@@ -2708,50 +2710,82 @@ class _DashboardScreenState extends ConsumerState<DashboardScreen> {
             Container(
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: const Color(0xFFEFF6FF),
+                color: waterGoalCompleted ? const Color(0xFFECFDF5) : const Color(0xFFEFF6FF),
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: const Color(0xFFDBEAFE)),
+                border: Border.all(color: waterGoalCompleted ? const Color(0xFFA7F3D0) : const Color(0xFFDBEAFE)),
               ),
               child: Row(
                 children: [
                   Container(
                     padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
-                    child: const Icon(Icons.water_drop_rounded, color: Color(0xFF2563EB), size: 20),
+                    child: Icon(
+                      waterGoalCompleted ? Icons.check_circle_rounded : Icons.water_drop_rounded,
+                      color: waterGoalCompleted ? const Color(0xFF059669) : const Color(0xFF2563EB),
+                      size: 20,
+                    ),
                   ),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('Water Intake Tracker', style: TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Color(0xFF1E40AF))),
-                        Text('$_waterCups / 8 Cups ($waterMl ml)', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: Color(0xFF1E293B))),
+                        Text(
+                          waterGoalCompleted ? 'Hydration Goal Completed!' : 'Water Intake Tracker',
+                          style: TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.bold,
+                            color: waterGoalCompleted ? const Color(0xFF059669) : const Color(0xFF1E40AF),
+                          ),
+                        ),
+                        Text('$displayCups / 8 Cups ($waterMl ml)', style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900, color: Color(0xFF1E293B))),
                       ],
                     ),
                   ),
-                  InkWell(
-                    onTap: () {
-                      setState(() {
-                        if (_waterCups < 12) _waterCups++;
-                      });
-                      _saveVitals(waterCups: _waterCups);
-                      ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('💧 Added 1 Cup of Water! ($_waterCups/8 Cups total)')),
-                      );
-                    },
-                    child: Container(
+                  if (waterGoalCompleted)
+                    Container(
                       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                      decoration: BoxDecoration(color: const Color(0xFF2563EB), borderRadius: BorderRadius.circular(10)),
+                      decoration: BoxDecoration(color: const Color(0xFF059669), borderRadius: BorderRadius.circular(10)),
                       child: const Row(
                         children: [
-                          Icon(Icons.add, color: Colors.white, size: 14),
+                          Icon(Icons.verified_rounded, color: Colors.white, size: 14),
                           SizedBox(width: 4),
-                          Text('Add Cup', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12)),
+                          Text('Goal Met', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12)),
                         ],
                       ),
+                    )
+                  else
+                    InkWell(
+                      onTap: () {
+                        setState(() {
+                          if (_waterCups < 8) _waterCups++;
+                          if (_waterCups > 8) _waterCups = 8;
+                        });
+                        _saveVitals(waterCups: _waterCups);
+                        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              _waterCups >= 8
+                                  ? '🎉 Daily Hydration Goal Completed! (8/8 Cups • 2000 ml)'
+                                  : '💧 Added 1 Cup of Water! ($_waterCups/8 Cups total)',
+                            ),
+                            backgroundColor: _waterCups >= 8 ? const Color(0xFF059669) : null,
+                          ),
+                        );
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        decoration: BoxDecoration(color: const Color(0xFF2563EB), borderRadius: BorderRadius.circular(10)),
+                        child: const Row(
+                          children: [
+                            Icon(Icons.add, color: Colors.white, size: 14),
+                            SizedBox(width: 4),
+                            Text('Add Cup', style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12)),
+                          ],
+                        ),
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),

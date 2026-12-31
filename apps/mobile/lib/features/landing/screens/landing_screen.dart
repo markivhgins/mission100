@@ -28,129 +28,182 @@ class LandingScreen extends StatelessWidget {
   Widget _buildHeroSection(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(16, 60, 16, 40),
+      padding: const EdgeInsets.fromLTRB(20, 36, 20, 38),
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF0F172A), Color(0xFF1E3A5F), Color(0xFF065F46)],
+          colors: [Color(0xFF0F172A), Color(0xFF064E3B), Color(0xFF065F46)],
         ),
       ),
-      child: Column(
-        children: [
-          Container(
-            width: 80,
-            height: 80,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(22),
-              boxShadow: const [
-                BoxShadow(
-                  color: Color(0x5910B981),
-                  blurRadius: 40,
-                  offset: Offset(0, 12),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 460),
+          child: Column(
+            children: [
+              // Brand Icon + Pill
+              Container(
+                width: 68,
+                height: 68,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(20),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x5910B981),
+                      blurRadius: 28,
+                      offset: Offset(0, 10),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-            child: Center(
-              child: Image.asset(
-                'assets/logo.png',
-                width: 64,
-                height: 64,
-                fit: BoxFit.contain,
-                errorBuilder: (context, error, stackTrace) => const Icon(
-                  Icons.local_hospital,
-                  color: Color(0xFF10B981),
-                  size: 40,
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 24),
-          const Text(
-            'Mission100Hospital',
-            style: TextStyle(
-              fontSize: 36,
-              fontWeight: FontWeight.w900,
-              color: Colors.white,
-              letterSpacing: -0.5,
-              height: 1,
-            ),
-          ),
-          const SizedBox(height: 8),
-          const Text(
-            'AI-POWERED HEALTHCARE ECOSYSTEM',
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w600,
-              color: Color(0xFF94A3B8),
-              letterSpacing: 1.5,
-            ),
-          ),
-          const SizedBox(height: 24),
-          const Padding(
-            padding: EdgeInsets.symmetric(horizontal: 16),
-            child: Text(
-              'Your complete health companion — from AI diagnosis to doctor consultations, wellness tracking, and digital prescriptions.',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
-                color: Color(0xFFE2E8F0),
-                height: 1.5,
-              ),
-            ),
-          ),
-          const SizedBox(height: 32),
-          SizedBox(
-            width: double.infinity,
-            height: 56,
-            child: ElevatedButton(
-              onPressed: () => context.go('/signup'),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: const Color(0xFF10B981),
-                foregroundColor: Colors.white,
-                elevation: 4,
-                shadowColor: const Color(0x5910B981),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
-              ),
-              child: const Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.arrow_forward_rounded),
-                  SizedBox(width: 8),
-                  Text(
-                    'Get Started Free',
-                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                child: Center(
+                  child: Image.asset(
+                    'assets/logo.png',
+                    width: 50,
+                    height: 50,
+                    fit: BoxFit.contain,
+                    errorBuilder: (context, error, stackTrace) => const Icon(
+                      Icons.local_hospital,
+                      color: Color(0xFF10B981),
+                      size: 36,
+                    ),
                   ),
+                ),
+              ),
+              const SizedBox(height: 16),
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF10B981).withValues(alpha: 0.16),
+                  borderRadius: BorderRadius.circular(20),
+                  border: Border.all(color: const Color(0xFF34D399).withValues(alpha: 0.4)),
+                ),
+                child: const Text(
+                  'AI-POWERED HEALTHCARE & WELLNESS',
+                  style: TextStyle(
+                    fontSize: 10.5,
+                    fontWeight: FontWeight.w800,
+                    color: Color(0xFFA7F3D0),
+                    letterSpacing: 1.2,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 12),
+              const Text(
+                'Mission100Hospital',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 32,
+                  fontWeight: FontWeight.w900,
+                  color: Colors.white,
+                  letterSpacing: -0.6,
+                  height: 1.05,
+                ),
+              ),
+              const SizedBox(height: 10),
+              const Text(
+                'Your complete health companion — from 24/7 doctor consultations & home checkups to daily step tracking and digital records.',
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: Color(0xFFE2E8F0),
+                  height: 1.45,
+                ),
+              ),
+              const SizedBox(height: 18),
+              // Compact Highlights Row
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  _heroPill(Icons.video_camera_front_rounded, '24/7 Doctors'),
+                  _heroPill(Icons.directions_walk_rounded, 'Free Step Tracker'),
+                  _heroPill(Icons.biotech_rounded, 'Home Checkups'),
                 ],
               ),
-            ),
-          ),
-          const SizedBox(height: 16),
-          SizedBox(
-            width: double.infinity,
-            height: 56,
-            child: OutlinedButton(
-              onPressed: () => context.go('/login'),
-              style: OutlinedButton.styleFrom(
-                foregroundColor: Colors.white,
-                side: const BorderSide(color: Color(0x33FFFFFF), width: 1.5),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
+              const SizedBox(height: 22),
+              // Primary CTA: Get Started Free
+              SizedBox(
+                width: double.infinity,
+                height: 52,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: const LinearGradient(colors: [Color(0xFF10B981), Color(0xFF059669)]),
+                    borderRadius: BorderRadius.circular(14),
+                    boxShadow: const [
+                      BoxShadow(color: Color(0x5510B981), blurRadius: 16, offset: Offset(0, 6)),
+                    ],
+                  ),
+                  child: ElevatedButton(
+                    onPressed: () => context.push('/signup'),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.transparent,
+                      shadowColor: Colors.transparent,
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    ),
+                    child: const Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text('Get Started Free', style: TextStyle(fontSize: 15.5, fontWeight: FontWeight.w800)),
+                        SizedBox(width: 8),
+                        Icon(Icons.arrow_forward_rounded, size: 19),
+                      ],
+                    ),
+                  ),
                 ),
-                backgroundColor: const Color(0x14FFFFFF),
               ),
-              child: const Text(
-                'Sign In to Your Account',
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              const SizedBox(height: 12),
+              // Secondary CTA: Sign In
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: OutlinedButton(
+                  onPressed: () => context.push('/login'),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: Colors.white,
+                    side: const BorderSide(color: Color(0x4DFFFFFF), width: 1.4),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    backgroundColor: const Color(0x14FFFFFF),
+                  ),
+                  child: const Text(
+                    'Sign In to Your Account',
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
+                  ),
+                ),
               ),
-            ),
+              const SizedBox(height: 10),
+              TextButton.icon(
+                onPressed: () => context.push('/fitness'),
+                icon: const Icon(Icons.directions_run_rounded, color: Color(0xFF6EE7B7), size: 17),
+                label: const Text(
+                  'Try Free Daily Step & Fitness Tracker',
+                  style: TextStyle(color: Color(0xFFA7F3D0), fontSize: 12.5, fontWeight: FontWeight.w700),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 48),
-          _buildLiveConsultationMockup(),
+        ),
+      ),
+    );
+  }
+
+  Widget _heroPill(IconData icon, String text) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.10),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.18)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: const Color(0xFF6EE7B7)),
+          const SizedBox(width: 5),
+          Text(text, style: const TextStyle(color: Colors.white, fontSize: 11.5, fontWeight: FontWeight.w700)),
         ],
       ),
     );
@@ -172,8 +225,10 @@ class LandingScreen extends StatelessWidget {
           ),
         ],
       ),
-      child: const Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
+      child: const Wrap(
+        alignment: WrapAlignment.spaceEvenly,
+        spacing: 12,
+        runSpacing: 12,
         children: [
           _StatItem(value: '10K+', label: 'Active Users'),
           _StatItem(value: '500+', label: 'Verified Doctors'),
@@ -361,7 +416,7 @@ class LandingScreen extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           ElevatedButton(
-            onPressed: () => context.go('/signup'),
+            onPressed: () => context.push('/signup'),
             style: ElevatedButton.styleFrom(
               backgroundColor: const Color(0xFF10B981),
               padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
@@ -406,160 +461,6 @@ class LandingScreen extends StatelessWidget {
             ],
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildLiveConsultationMockup() {
-    return Container(
-      margin: const EdgeInsets.only(top: 16),
-      width: 280,
-      height: 373,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Colors.white.withOpacity(0.1), width: 4),
-        boxShadow: const [
-          BoxShadow(
-            color: Colors.black45,
-            blurRadius: 30,
-            offset: Offset(0, 20),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(20),
-        child: Stack(
-          children: [
-            Image.network(
-              'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&q=80&w=600&h=800',
-              width: double.infinity,
-              height: double.infinity,
-              fit: BoxFit.cover,
-            ),
-            Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.bottomCenter,
-                  end: Alignment.topCenter,
-                  colors: [
-                    Colors.black.withOpacity(0.9),
-                    Colors.black.withOpacity(0.0),
-                  ],
-                  stops: const [0.0, 0.5],
-                ),
-              ),
-            ),
-            Positioned(
-              left: 20,
-              right: 20,
-              bottom: 80,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      Container(
-                        width: 8,
-                        height: 8,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFF10B981),
-                          shape: BoxShape.circle,
-                          boxShadow: [
-                            BoxShadow(
-                              color: const Color(0xFF10B981).withOpacity(0.5),
-                              blurRadius: 8,
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      const Text(
-                        'LIVE CONSULTATION',
-                        style: TextStyle(
-                          color: Color(0xFF10B981),
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 0.5,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 4),
-                  const Text(
-                    'Dr. Sarah Jenkins',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 18,
-                      fontWeight: FontWeight.w900,
-                      shadows: [Shadow(color: Colors.black54, blurRadius: 4, offset: Offset(0, 2))],
-                    ),
-                  ),
-                  const SizedBox(height: 2),
-                  const Text(
-                    'Cardiologist • 05:24',
-                    style: TextStyle(
-                      color: Colors.white70,
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Positioned(
-              bottom: 20,
-              left: 0,
-              right: 0,
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  _buildCallControl(Icons.mic_off_outlined, Colors.white24, Colors.white),
-                  const SizedBox(width: 16),
-                  _buildCallControl(Icons.videocam_outlined, Colors.white24, Colors.white),
-                  const SizedBox(width: 16),
-                  _buildCallControl(Icons.call_end, const Color(0xFFEF4444), Colors.white),
-                ],
-              ),
-            ),
-            Positioned(
-              top: 16,
-              right: 16,
-              child: Container(
-                width: 70,
-                height: 100,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.white60, width: 2),
-                  boxShadow: const [
-                    BoxShadow(color: Colors.black45, blurRadius: 10, offset: Offset(0, 4)),
-                  ],
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(10),
-                  child: Image.network(
-                    'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=200&h=300',
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildCallControl(IconData icon, Color bgColor, Color iconColor) {
-    return Container(
-      width: 48,
-      height: 48,
-      decoration: BoxDecoration(
-        color: bgColor,
-        shape: BoxShape.circle,
-        border: Border.all(color: Colors.white30),
-      ),
-      child: Center(
-        child: Icon(icon, color: iconColor, size: 22),
       ),
     );
   }
@@ -741,7 +642,7 @@ class LandingScreen extends StatelessWidget {
           SizedBox(
             height: 54,
             child: ElevatedButton(
-              onPressed: () => context.go('/login'),
+              onPressed: () => context.push('/login'),
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF10B981),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(100)),
@@ -750,7 +651,9 @@ class LandingScreen extends StatelessWidget {
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text('Check Heart Risk Now', style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
+                  Flexible(
+                    child: Text('Check Heart Risk Now', overflow: TextOverflow.ellipsis, style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.bold)),
+                  ),
                   SizedBox(width: 8),
                   Icon(Icons.arrow_forward, color: Colors.white, size: 20),
                 ],

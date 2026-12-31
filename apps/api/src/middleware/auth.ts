@@ -3,6 +3,7 @@
 // ═══════════════════════════════════════════════════
 
 import { Request, Response, NextFunction } from 'express';
+import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
 import { env } from '../config';
 import { User } from '../models';
@@ -115,7 +116,7 @@ export function generateAccessToken(payload: JwtPayload): string {
 }
 
 export function generateRefreshToken(payload: JwtPayload): string {
-  return jwt.sign(payload, env.jwtRefreshSecret, {
+  return jwt.sign({ ...payload, jti: crypto.randomUUID() }, env.jwtRefreshSecret, {
     expiresIn: env.jwtRefreshExpiry,
   } as jwt.SignOptions);
 }

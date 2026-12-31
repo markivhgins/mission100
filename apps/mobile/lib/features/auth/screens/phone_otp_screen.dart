@@ -25,6 +25,12 @@ class _PhoneOtpScreenState extends ConsumerState<PhoneOtpScreen> {
   final _otpController = TextEditingController();
   bool _isLoading = false;
 
+  @override
+  void dispose() {
+    _otpController.dispose();
+    super.dispose();
+  }
+
   Future<void> _verifyOtp() async {
     final otp = _otpController.text.trim();
     if (otp.isEmpty) {
@@ -86,8 +92,14 @@ class _PhoneOtpScreenState extends ConsumerState<PhoneOtpScreen> {
         backgroundColor: Colors.white,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => context.pop(),
+          icon: const Icon(Icons.arrow_back_ios_new_rounded, color: Color(0xFF0F172A)),
+          onPressed: () {
+            if (Navigator.of(context).canPop()) {
+              Navigator.of(context).pop();
+            } else {
+              GoRouter.maybeOf(context)?.go('/phone-login');
+            }
+          },
         ),
       ),
       body: SafeArea(

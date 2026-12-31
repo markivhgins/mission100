@@ -11,9 +11,30 @@ const FitnessLogSchema = new Schema({
 
     // Activity data
     steps: { type: Number, default: 0, min: 0 },
+    sensorSteps: { type: Number, default: 0, min: 0 },
+    manualSteps: { type: Number, default: 0, min: 0 },
     distance: { type: Number, default: 0, min: 0 }, // km
     caloriesBurned: { type: Number, default: 0, min: 0 },
     activeMinutes: { type: Number, default: 0, min: 0 },
+    processedSyncIds: [{ type: String }],
+
+    // Tracked & manual activity sessions (Walking, Running, Cycling, Workout/Gym)
+    sessions: [{
+        syncId: { type: String },
+        mode: { type: String, enum: ['WALKING', 'RUNNING', 'CYCLING', 'WORKOUT'], required: true },
+        title: { type: String, maxlength: 100 },
+        source: { type: String, enum: ['SENSOR', 'GPS', 'MANUAL'], default: 'MANUAL' },
+        durationMinutes: { type: Number, required: true, min: 0 },
+        distanceKm: { type: Number, default: 0, min: 0 },
+        steps: { type: Number, default: 0, min: 0 },
+        paceMinPerKm: { type: Number, min: 0 },
+        speedKmh: { type: Number, min: 0 },
+        caloriesEstimated: { type: Number, default: 0, min: 0 },
+        isCalorieEstimate: { type: Boolean, default: true },
+        intensity: { type: String, enum: ['LOW', 'MODERATE', 'HIGH', 'VERY_HIGH'], default: 'MODERATE' },
+        notes: { type: String, maxlength: 300 },
+        recordedAt: { type: Date, default: Date.now },
+    }],
 
     // Exercise sessions
     exercises: [{

@@ -4,10 +4,80 @@
 
 import { Request, Response } from 'express';
 import { FitnessLog } from '../../models/FitnessLog';
+import { User } from '../../models/User';
 import { DietPlan } from '../../models/DietPlan';
 import { HappinessIndex } from '../../models/HappinessIndex';
 import { AyurvedaProfile } from '../../models/AyurvedaProfile';
 import { LongevityProfile } from '../../models/LongevityProfile';
+
+const CHALLENGE_CATALOG = [
+  {
+    id: 'daily-6k-walk',
+    title: 'Daily 6,000 Steps',
+    subtitle: 'Build a steady daily walking habit',
+    period: 'DAILY',
+    metric: 'STEPS',
+    target: 6000,
+    unit: 'steps',
+    points: 50,
+    badge: 'Daily Walker',
+  },
+  {
+    id: 'daily-30m-active',
+    title: '30 Active Minutes Today',
+    subtitle: 'Walk, run, cycle, or stretch for 30 mins',
+    period: 'DAILY',
+    metric: 'ACTIVE_MINUTES',
+    target: 30,
+    unit: 'mins',
+    points: 40,
+    badge: 'Active Mover',
+  },
+  {
+    id: 'weekly-35km-stride',
+    title: 'Weekly 35 km Stride',
+    subtitle: 'Cover 35 km across walking or running this week',
+    period: 'WEEKLY',
+    metric: 'DISTANCE',
+    target: 35,
+    unit: 'km',
+    points: 200,
+    badge: 'Stride Finisher',
+  },
+  {
+    id: 'weekly-50k-steps',
+    title: '50,000 Steps Week',
+    subtitle: 'Stay consistent across 7 days',
+    period: 'WEEKLY',
+    metric: 'STEPS',
+    target: 50000,
+    unit: 'steps',
+    points: 250,
+    badge: 'Weekly Champion',
+  },
+  {
+    id: 'monthly-200k-mission',
+    title: 'Mission100 200K Club',
+    subtitle: 'Reach 200,000 steps this month for longevity',
+    period: 'MONTHLY',
+    metric: 'STEPS',
+    target: 200000,
+    unit: 'steps',
+    points: 800,
+    badge: '200K Longevity Legend',
+  },
+  {
+    id: 'monthly-12-workouts',
+    title: '12 Strength & Mobility Sessions',
+    subtitle: 'Complete 12 gym, yoga, or home workouts this month',
+    period: 'MONTHLY',
+    metric: 'SESSIONS',
+    target: 12,
+    unit: 'sessions',
+    points: 600,
+    badge: 'Strength Builder',
+  },
+];
 
 export class WellnessController {
 
@@ -19,6 +89,12 @@ export class WellnessController {
       const today = new Date();
       today.setHours(0, 0, 0, 0);
 
+      const user = await User.findById(userId).select('fitnessSettings profile').lean();
+      const settings = (user as any)?.fitnessSettings || {};
+      const stepGoal = settings.dailyStepGoal || 8000;
+      const distanceGoal = settings.dailyDistanceGoalKm || 6;
+      const activeMinutesGoal = settings.dailyActiveMinutesGoal || 45;
+
       let log = await FitnessLog.findOne({ userId, date: { $gte: today } });
 
       if (!log) {
@@ -26,50 +102,165 @@ export class WellnessController {
           userId,
           date: today,
           steps: 0,
+          sensorSteps: 0,
+          manualSteps: 0,
           distance: 0,
           caloriesBurned: 0,
           activeMinutes: 0,
           exercises: [],
+          sessions: [],
         });
       }
 
-      // Get weekly history
-      const weekAgo = new Date(today);
-      weekAgo.setDate(weekAgo.getDate() - 7);
-      const weeklyLogs = await FitnessLog.find({
+      // Get 30-day history (covers both weekly & monthly views and streaks)
+      const monthAgo = new Date(today);
+      monthAgo.setDate(monthAgo.getDate() - 29);
+      const monthlyLogs = await FitnessLog.find({
         userId,
-        date: { $gte: weekAgo, $lte: today },
+        date: { $gte: monthAgo },
       }).sort({ date: 1 }).lean();
 
-      const weeklySteps = weeklyLogs.map(l => ({
-        day: new Date(l.date).toLocaleDateString('en-US', { weekday: 'short' }),
-        steps: l.steps || 0,
-        calories: l.caloriesBurned || 0,
-        distance: l.distance || 0,
-        activeMinutes: l.activeMinutes || 0,
-      }));
+      const logByDayKey = new Map<string, any>();
+      for (const l of monthlyLogs) {
+        const d = new Date(l.date);
+        d.setHours(0, 0, 0, 0);
+        logByDayKey.set(d.toISOString().slice(0, 10), l);
+      }
+
+      const monthly: any[] = [];
+      for (let i = 29; i >= 0; i--) {
+        const d = new Date(today);
+        d.setDate(d.getDate() - i);
+        const key = d.toISOString().slice(0, 10);
+        const entry = logByDayKey.get(key);
+        monthly.push({
+          date: key,
+          day: d.toLocaleDateString('en-US', { weekday: 'short' }),
+          dayNum: d.getDate(),
+          steps: entry?.steps || 0,
+          sensorSteps: entry?.sensorSteps || 0,
+          manualSteps: entry?.manualSteps || 0,
+          calories: entry?.caloriesBurned || 0,
+          distance: entry?.distance || 0,
+          activeMinutes: entry?.activeMinutes || 0,
+          sessionsCount: (entry?.sessions?.length || 0) + (entry?.exercises?.length || 0),
+        });
+      }
+
+      const weekly = monthly.slice(-7);
+
+      // Compute walking streak (consecutive days hitting stepGoal ending today or yesterday)
+      let currentStreak = 0;
+      for (let i = monthly.length - 1; i >= 0; i--) {
+        if (monthly[i].steps >= stepGoal) {
+          currentStreak++;
+        } else if (i === monthly.length - 1) {
+          // Today hasn't reached goal yet — check if yesterday started a streak
+          continue;
+        } else {
+          break;
+        }
+      }
+
+      let longestStreak = 0;
+      let runStreak = 0;
+      let goalHitDays = 0;
+      let totalMonthlySteps = 0;
+      for (const m of monthly) {
+        totalMonthlySteps += m.steps || 0;
+        if ((m.steps || 0) >= stepGoal) {
+          goalHitDays++;
+          runStreak++;
+          if (runStreak > longestStreak) longestStreak = runStreak;
+        } else {
+          runStreak = 0;
+        }
+      }
+
+      const milestones = [
+        {
+          id: 'first-1k',
+          title: 'First 1,000 Steps',
+          description: 'Start moving with 1,000 steps in a day',
+          target: 1000,
+          current: Math.min(log.steps || 0, 1000),
+          unlocked: (log.steps || 0) >= 1000 || totalMonthlySteps >= 1000,
+          icon: 'footprints',
+        },
+        {
+          id: 'goal-crusher',
+          title: 'Daily Goal Achiever',
+          description: `Hit your ${stepGoal.toLocaleString()} daily step goal`,
+          target: stepGoal,
+          current: Math.min(log.steps || 0, stepGoal),
+          unlocked: goalHitDays >= 1 || (log.steps || 0) >= stepGoal,
+          icon: 'target',
+        },
+        {
+          id: 'streak-3',
+          title: '3-Day Walking Streak',
+          description: 'Hit your daily step goal 3 days in a row',
+          target: 3,
+          current: Math.min(longestStreak, 3),
+          unlocked: longestStreak >= 3,
+          icon: 'fire',
+        },
+        {
+          id: 'streak-7',
+          title: '7-Day Consistency',
+          description: 'A full week of meeting your walking goal',
+          target: 7,
+          current: Math.min(longestStreak, 7),
+          unlocked: longestStreak >= 7,
+          icon: 'trophy',
+        },
+        {
+          id: 'monthly-100k',
+          title: '100K Monthly Steps',
+          description: 'Accumulate 100,000 steps over 30 days',
+          target: 100000,
+          current: Math.min(totalMonthlySteps, 100000),
+          unlocked: totalMonthlySteps >= 100000,
+          icon: 'medal',
+        },
+      ];
 
       res.json({
         success: true,
         data: {
           today: {
-            steps: log.steps,
-            distance: log.distance,
-            calories: log.caloriesBurned,
-            activeMinutes: log.activeMinutes,
+            steps: log.steps || 0,
+            sensorSteps: (log as any).sensorSteps || 0,
+            manualSteps: (log as any).manualSteps || 0,
+            distance: log.distance || 0,
+            calories: log.caloriesBurned || 0,
+            isCalorieEstimate: true,
+            activeMinutes: log.activeMinutes || 0,
             exercises: log.exercises || [],
+            sessions: (log as any).sessions || [],
             heartRate: log.heartRate || {},
             bloodPressure: (log as any).bloodPressure || null,
             sleep: log.sleep || {},
             waterIntake: log.waterIntake || 0,
+            source: log.source || 'MANUAL',
           },
-          weekly: weeklySteps,
+          weekly,
+          monthly,
           targets: {
-            steps: 10000,
-            calories: 500,
-            distance: 8,
-            activeMinutes: 60,
+            steps: stepGoal,
+            calories: Math.round(stepGoal * 0.04),
+            distance: distanceGoal,
+            activeMinutes: activeMinutesGoal,
           },
+          streak: {
+            current: currentStreak,
+            longest: longestStreak,
+            goalHitDays,
+          },
+          milestones,
+          leaderboardOptIn: Boolean(settings.leaderboardOptIn),
+          leaderboardAlias: settings.leaderboardAlias || (user as any)?.profile?.firstName || 'Walker',
+          leaderboardGroup: settings.leaderboardGroup || 'Mission100 Walkers',
         },
         message: 'Fitness data retrieved',
       });
@@ -91,6 +282,362 @@ export class WellnessController {
       );
 
       res.json({ success: true, data: log, message: 'Fitness data updated' });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  }
+
+  static async syncFitnessSteps(req: Request, res: Response) {
+    try {
+      const userId = (req as any).user.id;
+      const { syncId, sensorSteps, manualStepsDelta, distanceKm, caloriesEstimated, activeMinutes, source } = req.body;
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      let log = await FitnessLog.findOne({ userId, date: { $gte: today } });
+      if (!log) {
+        log = await FitnessLog.create({ userId, date: today, steps: 0, sensorSteps: 0, manualSteps: 0 });
+      }
+
+      if (syncId && (log as any).processedSyncIds?.includes(syncId)) {
+        return res.json({ success: true, data: log, deduplicated: true, message: 'Sync already processed' });
+      }
+
+      // Cap unrealistic single-day values for server-side validation
+      const safeSensor = typeof sensorSteps === 'number' ? Math.max(0, Math.min(100000, Math.round(sensorSteps))) : ((log as any).sensorSteps || 0);
+      const safeManual = ((log as any).manualSteps || 0) + (typeof manualStepsDelta === 'number' ? Math.max(0, Math.min(50000, Math.round(manualStepsDelta))) : 0);
+      const totalSteps = Math.max(safeSensor + safeManual, log.steps || 0);
+
+      (log as any).sensorSteps = safeSensor;
+      (log as any).manualSteps = safeManual;
+      log.steps = totalSteps;
+      log.distance = typeof distanceKm === 'number'
+        ? Math.max(log.distance || 0, Number(distanceKm.toFixed(2)))
+        : Number((totalSteps * 0.00076).toFixed(2));
+      log.caloriesBurned = typeof caloriesEstimated === 'number'
+        ? Math.max(log.caloriesBurned || 0, Math.round(caloriesEstimated))
+        : Math.round(totalSteps * 0.04);
+      if (typeof activeMinutes === 'number') {
+        log.activeMinutes = Math.max(log.activeMinutes || 0, Math.round(activeMinutes));
+      }
+      if (source && ['MANUAL', 'APPLE_HEALTH', 'GOOGLE_FIT', 'FITBIT', 'GARMIN'].includes(source)) {
+        log.source = source;
+      }
+      if (syncId) {
+        (log as any).processedSyncIds = [...((log as any).processedSyncIds || []).slice(-50), syncId];
+      }
+
+      await log.save();
+      res.json({ success: true, data: log, message: 'Fitness steps synced' });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  }
+
+  static async logActivitySession(req: Request, res: Response) {
+    try {
+      const userId = (req as any).user.id;
+      const {
+        syncId,
+        mode = 'WALKING',
+        title,
+        source = 'MANUAL',
+        durationMinutes = 0,
+        distanceKm = 0,
+        steps = 0,
+        paceMinPerKm,
+        speedKmh,
+        caloriesEstimated,
+        intensity = 'MODERATE',
+        notes,
+      } = req.body;
+
+      if (!durationMinutes || durationMinutes <= 0) {
+        return res.status(400).json({ success: false, error: 'Duration must be greater than 0 minutes' });
+      }
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      let log = await FitnessLog.findOne({ userId, date: { $gte: today } });
+      if (!log) {
+        log = await FitnessLog.create({ userId, date: today, steps: 0, sensorSteps: 0, manualSteps: 0 });
+      }
+
+      if (syncId && (log as any).processedSyncIds?.includes(syncId)) {
+        return res.json({ success: true, data: log, deduplicated: true, message: 'Session already logged' });
+      }
+
+      const safeCalories = typeof caloriesEstimated === 'number'
+        ? Math.round(caloriesEstimated)
+        : Math.round(durationMinutes * (mode === 'RUNNING' ? 9.5 : mode === 'CYCLING' ? 7.5 : mode === 'WORKOUT' ? 6.5 : 4.2));
+
+      const sessionObj = {
+        syncId,
+        mode,
+        title: title || `${mode.charAt(0) + mode.slice(1).toLowerCase()} Session`,
+        source,
+        durationMinutes: Math.round(durationMinutes),
+        distanceKm: Number(Number(distanceKm || 0).toFixed(2)),
+        steps: Math.round(steps || 0),
+        paceMinPerKm: paceMinPerKm ? Number(Number(paceMinPerKm).toFixed(2)) : undefined,
+        speedKmh: speedKmh ? Number(Number(speedKmh).toFixed(1)) : undefined,
+        caloriesEstimated: safeCalories,
+        isCalorieEstimate: true,
+        intensity,
+        notes,
+        recordedAt: new Date(),
+      };
+
+      (log as any).sessions = [sessionObj, ...((log as any).sessions || [])];
+      log.activeMinutes = (log.activeMinutes || 0) + sessionObj.durationMinutes;
+      log.distance = Number(((log.distance || 0) + sessionObj.distanceKm).toFixed(2));
+      log.caloriesBurned = (log.caloriesBurned || 0) + safeCalories;
+
+      if (sessionObj.steps > 0) {
+        if (source === 'SENSOR') {
+          (log as any).sensorSteps = ((log as any).sensorSteps || 0) + sessionObj.steps;
+        } else {
+          (log as any).manualSteps = ((log as any).manualSteps || 0) + sessionObj.steps;
+        }
+        log.steps = (log.steps || 0) + sessionObj.steps;
+      }
+
+      if (mode === 'WORKOUT') {
+        log.exercises.push({
+          type: sessionObj.title,
+          duration: sessionObj.durationMinutes,
+          intensity,
+          calories: safeCalories,
+          notes,
+        });
+      }
+
+      if (syncId) {
+        (log as any).processedSyncIds = [...((log as any).processedSyncIds || []).slice(-50), syncId];
+      }
+
+      await log.save();
+      res.status(201).json({ success: true, data: { session: sessionObj, log }, message: 'Activity session logged' });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  }
+
+  static async updateFitnessGoals(req: Request, res: Response) {
+    try {
+      const userId = (req as any).user.id;
+      const { dailyStepGoal, dailyDistanceGoalKm, dailyActiveMinutesGoal } = req.body;
+
+      const update: any = {};
+      if (typeof dailyStepGoal === 'number') {
+        update['fitnessSettings.dailyStepGoal'] = Math.max(1000, Math.min(50000, Math.round(dailyStepGoal)));
+      }
+      if (typeof dailyDistanceGoalKm === 'number') {
+        update['fitnessSettings.dailyDistanceGoalKm'] = Math.max(1, Math.min(100, Number(dailyDistanceGoalKm)));
+      }
+      if (typeof dailyActiveMinutesGoal === 'number') {
+        update['fitnessSettings.dailyActiveMinutesGoal'] = Math.max(10, Math.min(300, Math.round(dailyActiveMinutesGoal)));
+      }
+
+      const user = await User.findByIdAndUpdate(userId, { $set: update }, { new: true }).select('fitnessSettings').lean();
+      res.json({ success: true, data: (user as any)?.fitnessSettings || {}, message: 'Fitness goals updated' });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  }
+
+  static async getChallenges(req: Request, res: Response) {
+    try {
+      const userId = (req as any).user.id;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const weekAgo = new Date(today);
+      weekAgo.setDate(weekAgo.getDate() - 6);
+      const monthAgo = new Date(today);
+      monthAgo.setDate(monthAgo.getDate() - 29);
+
+      const [user, monthLogs] = await Promise.all([
+        User.findById(userId).select('fitnessSettings').lean(),
+        FitnessLog.find({ userId, date: { $gte: monthAgo } }).lean(),
+      ]);
+
+      const joinedIds: string[] = (user as any)?.fitnessSettings?.joinedChallenges || [];
+      const todayLog = monthLogs.find((l: any) => new Date(l.date) >= today) as any;
+      const weekLogs = monthLogs.filter((l: any) => new Date(l.date) >= weekAgo);
+
+      const challenges = CHALLENGE_CATALOG.map((c) => {
+        let current = 0;
+        if (c.period === 'DAILY') {
+          if (c.metric === 'STEPS') current = todayLog?.steps || 0;
+          if (c.metric === 'ACTIVE_MINUTES') current = todayLog?.activeMinutes || 0;
+        } else if (c.period === 'WEEKLY') {
+          if (c.metric === 'STEPS') current = weekLogs.reduce((s, l: any) => s + (l.steps || 0), 0);
+          if (c.metric === 'DISTANCE') current = Number(weekLogs.reduce((s, l: any) => s + (l.distance || 0), 0).toFixed(1));
+        } else if (c.period === 'MONTHLY') {
+          if (c.metric === 'STEPS') current = monthLogs.reduce((s, l: any) => s + (l.steps || 0), 0);
+          if (c.metric === 'SESSIONS') {
+            current = monthLogs.reduce((s, l: any) => s + (l.sessions?.length || 0) + (l.exercises?.length || 0), 0);
+          }
+        }
+        const joined = joinedIds.includes(c.id);
+        return {
+          ...c,
+          joined,
+          current,
+          progress: Math.min(1, Number((current / c.target).toFixed(3))),
+          completed: current >= c.target,
+        };
+      });
+
+      res.json({ success: true, data: challenges });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  }
+
+  static async toggleChallenge(req: Request, res: Response) {
+    try {
+      const userId = (req as any).user.id;
+      const { id } = req.params;
+      const exists = CHALLENGE_CATALOG.some((c) => c.id === id);
+      if (!exists) {
+        return res.status(404).json({ success: false, error: 'Challenge not found' });
+      }
+
+      const user = await User.findById(userId);
+      if (!user) return res.status(404).json({ success: false, error: 'User not found' });
+
+      const currentJoined: string[] = (user as any).fitnessSettings?.joinedChallenges || [];
+      const isJoined = currentJoined.includes(id);
+      const updated = isJoined ? currentJoined.filter((x) => x !== id) : [...currentJoined, id];
+
+      await User.findByIdAndUpdate(userId, { $set: { 'fitnessSettings.joinedChallenges': updated } });
+      res.json({ success: true, data: { id, joined: !isJoined, joinedChallenges: updated } });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  }
+
+  static async getLeaderboard(req: Request, res: Response) {
+    try {
+      const userId = (req as any).user.id;
+      const scope = (req.query.scope as string) || 'all';
+      const period = (req.query.period as string) || 'week'; // today | week | month
+
+      const startDate = new Date();
+      startDate.setHours(0, 0, 0, 0);
+      if (period === 'week') {
+        startDate.setDate(startDate.getDate() - 6);
+      } else if (period === 'month') {
+        startDate.setDate(startDate.getDate() - 29);
+      }
+
+      const currentUser = await User.findById(userId).select('fitnessSettings profile').lean();
+      const optIn = (currentUser as any)?.fitnessSettings?.leaderboardOptIn !== false;
+      const myGroup = (currentUser as any)?.fitnessSettings?.leaderboardGroup || 'Mission100 Walkers';
+
+      // Fetch active community participants (privacy-safe: only alias/firstName & group, never email/phone/medical data)
+      const participants = await User.find({ isActive: true, role: 'PATIENT' })
+        .select('_id profile.firstName fitnessSettings.leaderboardAlias fitnessSettings.leaderboardGroup fitnessSettings.leaderboardOptIn')
+        .limit(100)
+        .lean();
+
+      const userIds = participants.map((u: any) => u._id);
+      const logs = await FitnessLog.find({ userId: { $in: userIds }, date: { $gte: startDate } }).lean();
+
+      const stepsByUser = new Map<string, number>();
+      const distanceByUser = new Map<string, number>();
+      for (const l of logs) {
+        const uid = String((l as any).userId);
+        stepsByUser.set(uid, (stepsByUser.get(uid) || 0) + ((l as any).steps || 0));
+        distanceByUser.set(uid, Number(((distanceByUser.get(uid) || 0) + ((l as any).distance || 0)).toFixed(2)));
+      }
+
+      if (scope === 'groups') {
+        const groupMap = new Map<string, { group: string; members: number; totalSteps: number }>();
+        for (const u of participants) {
+          const gName = (u as any).fitnessSettings?.leaderboardGroup || 'Mission100 Walkers';
+          const cur = groupMap.get(gName) || { group: gName, members: 0, totalSteps: 0 };
+          cur.members += 1;
+          cur.totalSteps += stepsByUser.get(String(u._id)) || 0;
+          groupMap.set(gName, cur);
+        }
+        const groups = Array.from(groupMap.values())
+          .sort((a, b) => b.totalSteps - a.totalSteps)
+          .map((g, idx) => ({ rank: idx + 1, ...g }));
+
+        return res.json({
+          success: true,
+          data: {
+            optIn,
+            scope,
+            period,
+            myRank: groups.findIndex((g) => g.group === myGroup) + 1 || null,
+            mySteps: stepsByUser.get(String(userId)) || 0,
+            totalParticipants: groups.length,
+            entries: groups,
+          },
+        });
+      }
+
+      let filteredUsers = participants;
+      if (scope === 'friends') {
+        filteredUsers = participants.filter(
+          (u: any) => (u.fitnessSettings?.leaderboardGroup || 'Mission100 Walkers') === myGroup
+        );
+      }
+
+      const entries = filteredUsers
+        .map((u: any) => {
+          const uid = String(u._id);
+          return {
+            userId: uid,
+            name: u.fitnessSettings?.leaderboardAlias || u.profile?.firstName || 'Walker',
+            group: u.fitnessSettings?.leaderboardGroup || 'Mission100 Walkers',
+            weeklySteps: stepsByUser.get(uid) || 0,
+            distanceKm: distanceByUser.get(uid) || 0,
+            isCurrentUser: uid === String(userId),
+          };
+        })
+        .sort((a, b) => b.weeklySteps - a.weeklySteps)
+        .map((e, idx) => ({ rank: idx + 1, ...e }));
+
+      const me = entries.find((e) => e.isCurrentUser);
+
+      res.json({
+        success: true,
+        data: {
+          optIn,
+          scope,
+          period,
+          myRank: me?.rank || null,
+          mySteps: me?.weeklySteps || 0,
+          totalParticipants: entries.length,
+          entries,
+        },
+      });
+    } catch (error: any) {
+      res.status(500).json({ success: false, error: error.message });
+    }
+  }
+
+  static async updateLeaderboardOptIn(req: Request, res: Response) {
+    try {
+      const userId = (req as any).user.id;
+      const { optIn, alias, group } = req.body;
+
+      const update: any = { 'fitnessSettings.leaderboardOptIn': Boolean(optIn) };
+      if (typeof alias === 'string' && alias.trim().length > 0) {
+        update['fitnessSettings.leaderboardAlias'] = alias.trim().slice(0, 40);
+      }
+      if (typeof group === 'string' && group.trim().length > 0) {
+        update['fitnessSettings.leaderboardGroup'] = group.trim().slice(0, 50);
+      }
+
+      const user = await User.findByIdAndUpdate(userId, { $set: update }, { new: true }).select('fitnessSettings').lean();
+      res.json({ success: true, data: (user as any)?.fitnessSettings || {}, message: 'Leaderboard preference saved' });
     } catch (error: any) {
       res.status(500).json({ success: false, error: error.message });
     }

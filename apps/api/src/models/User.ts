@@ -92,6 +92,17 @@ const UserSchema = new Schema({
         usedHomeVisits: { type: Number, default: 0 },
         isActive: { type: Boolean, default: false }
     },
+
+    // Daily Fitness & Activity Settings (Goals, Challenges & Opt-in Leaderboards)
+    fitnessSettings: {
+        dailyStepGoal: { type: Number, default: 8000, min: 1000, max: 50000 },
+        dailyDistanceGoalKm: { type: Number, default: 6, min: 1, max: 100 },
+        dailyActiveMinutesGoal: { type: Number, default: 45, min: 10, max: 300 },
+        leaderboardOptIn: { type: Boolean, default: false },
+        leaderboardAlias: { type: String, maxlength: 40 },
+        leaderboardGroup: { type: String, default: 'Mission100 Walkers' },
+        joinedChallenges: [{ type: String }],
+    },
 }, {
     timestamps: true,
     collection: 'users',

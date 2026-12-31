@@ -163,8 +163,7 @@ export async function verifyOTP(phone: string, otp: string) {
 
     const refreshTokenStr = generateRefreshToken(tokenPayload);
     
-    // Background execution to speed up response
-    storeRefreshToken(user._id.toString(), refreshTokenStr).catch(() => {});
+    await storeRefreshToken(user._id.toString(), refreshTokenStr);
     User.updateOne({ _id: user._id }, { lastLoginAt: new Date() }).catch(() => {});
 
     return {
@@ -231,8 +230,7 @@ export async function googleLogin(data: {
 
     const refreshTokenStr = generateRefreshToken(tokenPayload);
     
-    // Background execution to speed up response
-    storeRefreshToken(user!._id.toString(), refreshTokenStr).catch(() => {});
+    await storeRefreshToken(user!._id.toString(), refreshTokenStr);
 
     return {
         user: user!,
@@ -285,8 +283,7 @@ export async function firebasePhoneLogin(data: { token: string }) {
 
     const refreshTokenStr = generateRefreshToken(tokenPayload);
     
-    // Background execution to speed up response
-    storeRefreshToken(user!._id.toString(), refreshTokenStr).catch(() => {});
+    await storeRefreshToken(user!._id.toString(), refreshTokenStr);
 
     return {
         user: user!,
@@ -400,8 +397,7 @@ export async function appleLogin(data: {
 
     const refreshTokenStr = generateRefreshToken(tokenPayload);
     
-    // Background execution to speed up response
-    storeRefreshToken(user!._id.toString(), refreshTokenStr).catch(() => {});
+    await storeRefreshToken(user!._id.toString(), refreshTokenStr);
     User.updateOne({ _id: user!._id }, { lastLoginAt: new Date() }).catch(() => {});
 
     return {

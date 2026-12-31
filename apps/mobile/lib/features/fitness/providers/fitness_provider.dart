@@ -1,0 +1,462 @@
+import 'dart:async';
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:pedometer/pedometer.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../../../core/network/api_client.dart';
+
+class FitnessState {
+  final bool isLoading;
+  final bool isSyncing;
+  final String? error;
+
+  // Today's metrics
+  final int steps;
+  final int sensorSteps;
+  final int manualSteps;
+  final double distanceKm;
+  final int caloriesEstimated;
+  final int activeMinutes;
+  final String source; // SENSOR, MANUAL, GOOGLE_FIT, etc.
+
+  // Sensor hardware status
+  final bool sensorAvailable;
+  final String sensorStatusLabel; // e.g., "Phone Step Sensor Active" or "Manual Mode (Sensor Unavailable)"
+
+  // Goals
+  final int stepGoal;
+  final double distanceGoalKm;
+  final int activeMinutesGoal;
+
+  // Streaks & Milestones
+  final int currentStreak;
+  final int longestStreak;
+  final int goalHitDays;
+  final List<Map<String, dynamic>> milestones;
+
+  // History & Sessions
+  final List<Map<String, dynamic>> weeklyHistory;
+  final List<Map<String, dynamic>> monthlyHistory;
+  final List<Map<String, dynamic>> todaySessions;
+
+  // Challenges & Leaderboards
+  final List<Map<String, dynamic>> challenges;
+  final bool leaderboardOptIn;
+  final String leaderboardAlias;
+  final String leaderboardGroup;
+  final int? myLeaderboardRank;
+  final int myLeaderboardSteps;
+  final int totalLeaderboardParticipants;
+  final List<Map<String, dynamic>> leaderboardEntries;
+
+  const FitnessState({
+    this.isLoading = true,
+    this.isSyncing = false,
+    this.error,
+    this.steps = 0,
+    this.sensorSteps = 0,
+    this.manualSteps = 0,
+    this.distanceKm = 0.0,
+    this.caloriesEstimated = 0,
+    this.activeMinutes = 0,
+    this.source = 'MANUAL',
+    this.sensorAvailable = false,
+    this.sensorStatusLabel = 'Checking step sensor...',
+    this.stepGoal = 8000,
+    this.distanceGoalKm = 6.0,
+    this.activeMinutesGoal = 45,
+    this.currentStreak = 0,
+    this.longestStreak = 0,
+    this.goalHitDays = 0,
+    this.milestones = const [],
+    this.weeklyHistory = const [],
+    this.monthlyHistory = const [],
+    this.todaySessions = const [],
+    this.challenges = const [],
+    this.leaderboardOptIn = true,
+    this.leaderboardAlias = 'Walker',
+    this.leaderboardGroup = 'Mission100 Walkers',
+    this.myLeaderboardRank,
+    this.myLeaderboardSteps = 0,
+    this.totalLeaderboardParticipants = 0,
+    this.leaderboardEntries = const [],
+  });
+
+  FitnessState copyWith({
+    bool? isLoading,
+    bool? isSyncing,
+    String? error,
+    int? steps,
+    int? sensorSteps,
+    int? manualSteps,
+    double? distanceKm,
+    int? caloriesEstimated,
+    int? activeMinutes,
+    String? source,
+    bool? sensorAvailable,
+    String? sensorStatusLabel,
+    int? stepGoal,
+    double? distanceGoalKm,
+    int? activeMinutesGoal,
+    int? currentStreak,
+    int? longestStreak,
+    int? goalHitDays,
+    List<Map<String, dynamic>>? milestones,
+    List<Map<String, dynamic>>? weeklyHistory,
+    List<Map<String, dynamic>>? monthlyHistory,
+    List<Map<String, dynamic>>? todaySessions,
+    List<Map<String, dynamic>>? challenges,
+    bool? leaderboardOptIn,
+    String? leaderboardAlias,
+    String? leaderboardGroup,
+    int? myLeaderboardRank,
+    int? myLeaderboardSteps,
+    int? totalLeaderboardParticipants,
+    List<Map<String, dynamic>>? leaderboardEntries,
+  }) {
+    return FitnessState(
+      isLoading: isLoading ?? this.isLoading,
+      isSyncing: isSyncing ?? this.isSyncing,
+      error: error,
+      steps: steps ?? this.steps,
+      sensorSteps: sensorSteps ?? this.sensorSteps,
+      manualSteps: manualSteps ?? this.manualSteps,
+      distanceKm: distanceKm ?? this.distanceKm,
+      caloriesEstimated: caloriesEstimated ?? this.caloriesEstimated,
+      activeMinutes: activeMinutes ?? this.activeMinutes,
+      source: source ?? this.source,
+      sensorAvailable: sensorAvailable ?? this.sensorAvailable,
+      sensorStatusLabel: sensorStatusLabel ?? this.sensorStatusLabel,
+      stepGoal: stepGoal ?? this.stepGoal,
+      distanceGoalKm: distanceGoalKm ?? this.distanceGoalKm,
+      activeMinutesGoal: activeMinutesGoal ?? this.activeMinutesGoal,
+      currentStreak: currentStreak ?? this.currentStreak,
+      longestStreak: longestStreak ?? this.longestStreak,
+      goalHitDays: goalHitDays ?? this.goalHitDays,
+      milestones: milestones ?? this.milestones,
+      weeklyHistory: weeklyHistory ?? this.weeklyHistory,
+      monthlyHistory: monthlyHistory ?? this.monthlyHistory,
+      todaySessions: todaySessions ?? this.todaySessions,
+      challenges: challenges ?? this.challenges,
+      leaderboardOptIn: leaderboardOptIn ?? this.leaderboardOptIn,
+      leaderboardAlias: leaderboardAlias ?? this.leaderboardAlias,
+      leaderboardGroup: leaderboardGroup ?? this.leaderboardGroup,
+      myLeaderboardRank: myLeaderboardRank ?? this.myLeaderboardRank,
+      myLeaderboardSteps: myLeaderboardSteps ?? this.myLeaderboardSteps,
+      totalLeaderboardParticipants: totalLeaderboardParticipants ?? this.totalLeaderboardParticipants,
+      leaderboardEntries: leaderboardEntries ?? this.leaderboardEntries,
+    );
+  }
+}
+
+class FitnessNotifier extends Notifier<FitnessState> {
+  StreamSubscription<StepCount>? _stepSub;
+  DateTime? _lastAutoSyncAt;
+
+  @override
+  FitnessState build() {
+    ref.onDispose(() {
+      _stepSub?.cancel();
+    });
+    Future.microtask(() async {
+      await loadAll();
+      await initPedometer();
+    });
+    return const FitnessState();
+  }
+
+  Future<void> loadAll() async {
+    state = state.copyWith(isLoading: true, error: null);
+    try {
+      final results = await Future.wait([
+        api.get('/wellness/fitness'),
+        api.get('/wellness/challenges'),
+        api.get('/wellness/leaderboard?scope=all&period=week'),
+      ]);
+
+      final fitnessRes = results[0].data;
+      final challengesRes = results[1].data;
+      final leaderboardRes = results[2].data;
+
+      if (fitnessRes['success'] == true) {
+        final data = fitnessRes['data'] as Map<String, dynamic>;
+        final today = (data['today'] as Map<String, dynamic>?) ?? {};
+        final targets = (data['targets'] as Map<String, dynamic>?) ?? {};
+        final streak = (data['streak'] as Map<String, dynamic>?) ?? {};
+
+        state = state.copyWith(
+          isLoading: false,
+          steps: (today['steps'] as num?)?.toInt() ?? 0,
+          sensorSteps: (today['sensorSteps'] as num?)?.toInt() ?? 0,
+          manualSteps: (today['manualSteps'] as num?)?.toInt() ?? 0,
+          distanceKm: (today['distance'] as num?)?.toDouble() ?? 0.0,
+          caloriesEstimated: (today['calories'] as num?)?.toInt() ?? 0,
+          activeMinutes: (today['activeMinutes'] as num?)?.toInt() ?? 0,
+          source: today['source']?.toString() ?? 'MANUAL',
+          stepGoal: (targets['steps'] as num?)?.toInt() ?? 8000,
+          distanceGoalKm: (targets['distance'] as num?)?.toDouble() ?? 6.0,
+          activeMinutesGoal: (targets['activeMinutes'] as num?)?.toInt() ?? 45,
+          currentStreak: (streak['current'] as num?)?.toInt() ?? 0,
+          longestStreak: (streak['longest'] as num?)?.toInt() ?? 0,
+          goalHitDays: (streak['goalHitDays'] as num?)?.toInt() ?? 0,
+          milestones: _toMapList(data['milestones']),
+          weeklyHistory: _toMapList(data['weekly']),
+          monthlyHistory: _toMapList(data['monthly']),
+          todaySessions: _toMapList(today['sessions']),
+          leaderboardOptIn: data['leaderboardOptIn'] == true,
+          leaderboardAlias: data['leaderboardAlias']?.toString() ?? 'Walker',
+          leaderboardGroup: data['leaderboardGroup']?.toString() ?? 'Mission100 Walkers',
+        );
+      }
+
+      if (challengesRes['success'] == true) {
+        state = state.copyWith(challenges: _toMapList(challengesRes['data']));
+      }
+
+      if (leaderboardRes['success'] == true) {
+        final lData = leaderboardRes['data'] as Map<String, dynamic>? ?? {};
+        state = state.copyWith(
+          leaderboardOptIn: lData['optIn'] != false,
+          myLeaderboardRank: (lData['myRank'] as num?)?.toInt(),
+          myLeaderboardSteps: (lData['mySteps'] as num?)?.toInt() ?? 0,
+          totalLeaderboardParticipants: (lData['totalParticipants'] as num?)?.toInt() ?? 0,
+          leaderboardEntries: _toMapList(lData['entries']),
+        );
+      }
+    } catch (e) {
+      debugPrint('Fitness loadAll error: $e');
+      state = state.copyWith(
+        isLoading: false,
+        error: 'Could not sync latest activity. Showing local view.',
+      );
+    }
+  }
+
+  Future<void> initPedometer() async {
+    if (kIsWeb) {
+      state = state.copyWith(
+        sensorAvailable: false,
+        sensorStatusLabel: 'Web Preview • Manual & GPS Mode',
+      );
+      return;
+    }
+
+    try {
+      final status = await Permission.activityRecognition.request();
+      if (!status.isGranted) {
+        state = state.copyWith(
+          sensorAvailable: false,
+          sensorStatusLabel: 'Sensor Permission Off • Manual Mode',
+        );
+        return;
+      }
+
+      await _stepSub?.cancel();
+      _stepSub = Pedometer.stepCountStream.listen(
+        (StepCount event) async {
+          await _handleSensorStepCount(event.steps);
+        },
+        onError: (err) {
+          debugPrint('Pedometer stream error: $err');
+          state = state.copyWith(
+            sensorAvailable: false,
+            sensorStatusLabel: 'Step Sensor Unavailable • Manual Mode',
+          );
+        },
+      );
+
+      state = state.copyWith(
+        sensorAvailable: true,
+        sensorStatusLabel: 'Phone Step Sensor Active',
+      );
+    } catch (e) {
+      debugPrint('Pedometer init failed: $e');
+      state = state.copyWith(
+        sensorAvailable: false,
+        sensorStatusLabel: 'Sensor Unavailable • Manual Mode',
+      );
+    }
+  }
+
+  Future<void> _handleSensorStepCount(int rawHardwareSteps) async {
+    final prefs = await SharedPreferences.getInstance();
+    final todayKey = DateTime.now().toIso8601String().substring(0, 10);
+    final savedDay = prefs.getString('pedometer_day');
+    int baseline = prefs.getInt('pedometer_baseline') ?? rawHardwareSteps;
+
+    // Reset baseline if new day or device rebooted (rawHardwareSteps < baseline)
+    if (savedDay != todayKey || rawHardwareSteps < baseline) {
+      baseline = rawHardwareSteps;
+      await prefs.setString('pedometer_day', todayKey);
+      await prefs.setInt('pedometer_baseline', baseline);
+    }
+
+    final todaySensorSteps = (rawHardwareSteps - baseline).clamp(0, 100000);
+    final newTotal = todaySensorSteps + state.manualSteps;
+    final newDist = double.parse((newTotal * 0.00076).toStringAsFixed(2));
+    final newCal = (newTotal * 0.04).round();
+
+    state = state.copyWith(
+      sensorAvailable: true,
+      sensorStatusLabel: 'Phone Step Sensor Active',
+      sensorSteps: todaySensorSteps,
+      steps: newTotal > state.steps ? newTotal : state.steps,
+      distanceKm: newDist > state.distanceKm ? newDist : state.distanceKm,
+      caloriesEstimated: newCal > state.caloriesEstimated ? newCal : state.caloriesEstimated,
+    );
+
+    final now = DateTime.now();
+    if (_lastAutoSyncAt == null || now.difference(_lastAutoSyncAt!).inSeconds >= 30) {
+      _lastAutoSyncAt = now;
+      await syncSteps(sensorSteps: todaySensorSteps);
+    }
+  }
+
+  Future<void> syncSteps({int? sensorSteps, int? manualStepsDelta}) async {
+    state = state.copyWith(isSyncing: true);
+    try {
+      final syncId = 'sync_${DateTime.now().millisecondsSinceEpoch}_${sensorSteps ?? 0}_${manualStepsDelta ?? 0}';
+      await api.post('/wellness/fitness/sync', data: {
+        'syncId': syncId,
+        if (sensorSteps != null) 'sensorSteps': sensorSteps,
+        if (manualStepsDelta != null) 'manualStepsDelta': manualStepsDelta,
+        'source': state.sensorAvailable ? 'GOOGLE_FIT' : 'MANUAL',
+      });
+      await loadAll();
+    } catch (e) {
+      debugPrint('syncSteps error: $e');
+    } finally {
+      state = state.copyWith(isSyncing: false);
+    }
+  }
+
+  Future<bool> logActivitySession({
+    required String mode, // WALKING, RUNNING, CYCLING, WORKOUT
+    required String title,
+    required String source, // SENSOR, GPS, MANUAL
+    required int durationMinutes,
+    double distanceKm = 0.0,
+    int steps = 0,
+    double? paceMinPerKm,
+    double? speedKmh,
+    int? caloriesEstimated,
+    String intensity = 'MODERATE',
+    String? notes,
+  }) async {
+    state = state.copyWith(isSyncing: true);
+    try {
+      final syncId = 'sess_${DateTime.now().millisecondsSinceEpoch}_$mode';
+      final res = await api.post('/wellness/fitness/sessions', data: {
+        'syncId': syncId,
+        'mode': mode,
+        'title': title,
+        'source': source,
+        'durationMinutes': durationMinutes,
+        'distanceKm': distanceKm,
+        'steps': steps,
+        if (paceMinPerKm != null) 'paceMinPerKm': paceMinPerKm,
+        if (speedKmh != null) 'speedKmh': speedKmh,
+        if (caloriesEstimated != null) 'caloriesEstimated': caloriesEstimated,
+        'intensity': intensity,
+        if (notes != null && notes.trim().isNotEmpty) 'notes': notes.trim(),
+      });
+      if (res.data['success'] == true) {
+        await loadAll();
+        return true;
+      }
+      return false;
+    } catch (e) {
+      debugPrint('logActivitySession error: $e');
+      return false;
+    } finally {
+      state = state.copyWith(isSyncing: false);
+    }
+  }
+
+  Future<bool> updateGoals({
+    required int stepGoal,
+    required double distanceGoalKm,
+    required int activeMinutesGoal,
+  }) async {
+    try {
+      final res = await api.put('/wellness/fitness/goals', data: {
+        'dailyStepGoal': stepGoal,
+        'dailyDistanceGoalKm': distanceGoalKm,
+        'dailyActiveMinutesGoal': activeMinutesGoal,
+      });
+      if (res.data['success'] == true) {
+        await loadAll();
+        return true;
+      }
+      return false;
+    } catch (e) {
+      debugPrint('updateGoals error: $e');
+      return false;
+    }
+  }
+
+  Future<void> toggleChallenge(String challengeId) async {
+    try {
+      await api.post('/wellness/challenges/$challengeId/toggle');
+      final res = await api.get('/wellness/challenges');
+      if (res.data['success'] == true) {
+        state = state.copyWith(challenges: _toMapList(res.data['data']));
+      }
+    } catch (e) {
+      debugPrint('toggleChallenge error: $e');
+    }
+  }
+
+  Future<void> fetchLeaderboard(String scope, {String period = 'week'}) async {
+    try {
+      final res = await api.get('/wellness/leaderboard?scope=$scope&period=$period');
+      if (res.data['success'] == true) {
+        final data = res.data['data'] as Map<String, dynamic>? ?? {};
+        state = state.copyWith(
+          leaderboardOptIn: data['optIn'] != false,
+          myLeaderboardRank: (data['myRank'] as num?)?.toInt(),
+          myLeaderboardSteps: (data['mySteps'] as num?)?.toInt() ?? 0,
+          totalLeaderboardParticipants: (data['totalParticipants'] as num?)?.toInt() ?? 0,
+          leaderboardEntries: _toMapList(data['entries']),
+        );
+      }
+    } catch (e) {
+      debugPrint('fetchLeaderboard error: $e');
+    }
+  }
+
+  Future<bool> updateLeaderboardOptIn({
+    required bool optIn,
+    String? alias,
+    String? group,
+  }) async {
+    try {
+      final res = await api.put('/wellness/leaderboard/opt-in', data: {
+        'optIn': optIn,
+        if (alias != null && alias.trim().isNotEmpty) 'alias': alias.trim(),
+        if (group != null && group.trim().isNotEmpty) 'group': group.trim(),
+      });
+      if (res.data['success'] == true) {
+        if (alias != null && alias.trim().isNotEmpty) {
+          state = state.copyWith(leaderboardAlias: alias.trim());
+        }
+        await fetchLeaderboard('all');
+        return true;
+      }
+      return false;
+    } catch (e) {
+      debugPrint('updateLeaderboardOptIn error: $e');
+      return false;
+    }
+  }
+
+  List<Map<String, dynamic>> _toMapList(dynamic raw) {
+    if (raw is! List) return const [];
+    return raw.whereType<Map>().map((m) => Map<String, dynamic>.from(m)).toList();
+  }
+}
+
+final fitnessProvider = NotifierProvider<FitnessNotifier, FitnessState>(() {
+  return FitnessNotifier();
+});

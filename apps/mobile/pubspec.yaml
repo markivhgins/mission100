@@ -51,6 +51,8 @@ dependencies:
   firebase_auth: ^6.5.6
   pinput: ^6.0.2
   razorpay_flutter: ^1.4.5
+  pedometer: ^4.2.0
+  sensors_plus: ^7.1.1
 
 dev_dependencies:
   flutter_test:

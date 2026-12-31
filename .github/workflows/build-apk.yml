@@ -1,4 +1,4 @@
-name: Build Test APK for Android
+name: Build Android APK & AAB
 
 on:
   push:
@@ -9,7 +9,7 @@ on:
 
 jobs:
   build-apk:
-    name: Build Android APK
+    name: Build Android APK & AAB
     runs-on: ubuntu-latest
 
     steps:
@@ -40,10 +40,22 @@ jobs:
         working-directory: apps/mobile
         run: flutter build apk --release --no-tree-shake-icons --android-skip-build-dependency-validation
 
+      - name: Build Release AAB
+        working-directory: apps/mobile
+        run: flutter build appbundle --release --no-tree-shake-icons --android-skip-build-dependency-validation
+
       - name: Upload Release APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: mission100-release-apk
           path: apps/mobile/build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Upload Release AAB Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mission100-release-aab
+          path: apps/mobile/build/app/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 30

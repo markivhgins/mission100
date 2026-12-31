@@ -798,50 +798,6 @@ class _FitnessHubScreenState extends ConsumerState<FitnessHubScreen> with Single
           onTap: () => _openManualLogger('WALKING'),
         ),
         const SizedBox(height: 8),
-        // Quick Manual Steps Adder
-        Container(
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: const Color(0xFFE2E8F0)),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Text('Quick Manual Step Add', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, color: Color(0xFF0F172A))),
-              const SizedBox(height: 4),
-              const Text('Adds steps clearly marked as manual entry to your daily total.',
-                  style: TextStyle(fontSize: 11, color: Color(0xFF64748B))),
-              const SizedBox(height: 12),
-              Row(
-                children: [500, 1000, 2500].map((delta) {
-                  return Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                      child: OutlinedButton(
-                        onPressed: () async {
-                          await ref.read(fitnessProvider.notifier).syncSteps(manualStepsDelta: delta);
-                          if (mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text('Added +$delta manual steps'), backgroundColor: const Color(0xFF059669)),
-                            );
-                          }
-                        },
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: const Color(0xFF059669),
-                          side: const BorderSide(color: Color(0xFFA7F3D0)),
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                        ),
-                        child: Text('+$delta', style: const TextStyle(fontWeight: FontWeight.w800)),
-                      ),
-                    ),
-                  );
-                }).toList(),
-              ),
-            ],
-          ),
-        ),
       ],
     );
   }

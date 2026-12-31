@@ -555,15 +555,32 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                               ),
                               const SizedBox(width: 10),
                               Expanded(
-                                child: OutlinedButton.icon(
-                                  onPressed: _isLoading ? null : () => context.push('/phone-login'),
-                                  icon: const Icon(Icons.phone_android_rounded, size: 16, color: Color(0xFF059669)),
-                                  label: const Text('Phone OTP', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: Color(0xFF1E293B), fontSize: 12.5, fontWeight: FontWeight.w700)),
+                                child: OutlinedButton(
+                                  onPressed: null,
                                   style: OutlinedButton.styleFrom(
                                     minimumSize: const Size(0, 42),
+                                    padding: const EdgeInsets.symmetric(horizontal: 8),
                                     side: const BorderSide(color: Color(0xFFE2E8F0), width: 1.2),
                                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                                    backgroundColor: const Color(0xFFF8FAFC),
+                                    backgroundColor: const Color(0xFFF1F5F9),
+                                    disabledBackgroundColor: const Color(0xFFF1F5F9),
+                                  ),
+                                  child: const Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Icon(Icons.phone_android_rounded, size: 15, color: Color(0xFF94A3B8)),
+                                      SizedBox(width: 5),
+                                      Flexible(
+                                        child: Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Text('Phone OTP', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: Color(0xFF94A3B8), fontSize: 11.5, fontWeight: FontWeight.w700, height: 1.1)),
+                                            Text('Coming Soon', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: Color(0xFF94A3B8), fontSize: 9.5, fontWeight: FontWeight.w600, height: 1.1)),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
                               ),

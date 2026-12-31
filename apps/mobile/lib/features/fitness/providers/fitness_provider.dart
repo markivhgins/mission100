@@ -5,6 +5,7 @@ import 'package:pedometer/pedometer.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/network/api_client.dart';
+import '../../auth/providers/auth_provider.dart';
 
 class FitnessState {
   final bool isLoading;
@@ -153,16 +154,27 @@ class FitnessState {
 class FitnessNotifier extends Notifier<FitnessState> {
   StreamSubscription<StepCount>? _stepSub;
   DateTime? _lastAutoSyncAt;
+  String _activeUserId = '';
 
   @override
   FitnessState build() {
+    final authUserId = ref.watch(
+      authProvider.select((a) => (a.user?['_id'] ?? a.user?['id'] ?? '').toString()),
+    );
+    _activeUserId = authUserId;
+    _lastAutoSyncAt = null;
+
     ref.onDispose(() {
       _stepSub?.cancel();
+      _stepSub = null;
     });
-    Future.microtask(() async {
-      await loadAll();
-      await initPedometer();
-    });
+
+    if (authUserId.isNotEmpty) {
+      Future.microtask(() async {
+        await loadAll();
+        await initPedometer();
+      });
+    }
     return const FitnessState();
   }
 
@@ -280,16 +292,21 @@ class FitnessNotifier extends Notifier<FitnessState> {
   }
 
   Future<void> _handleSensorStepCount(int rawHardwareSteps) async {
+    final uid = _activeUserId;
+    if (uid.isEmpty) return;
+
     final prefs = await SharedPreferences.getInstance();
     final todayKey = DateTime.now().toIso8601String().substring(0, 10);
-    final savedDay = prefs.getString('pedometer_day');
-    int baseline = prefs.getInt('pedometer_baseline') ?? rawHardwareSteps;
+    final dayPrefKey = 'pedometer_day_$uid';
+    final basePrefKey = 'pedometer_baseline_$uid';
+    final savedDay = prefs.getString(dayPrefKey);
+    int baseline = prefs.getInt(basePrefKey) ?? rawHardwareSteps;
 
     // Reset baseline if new day or device rebooted (rawHardwareSteps < baseline)
     if (savedDay != todayKey || rawHardwareSteps < baseline) {
       baseline = rawHardwareSteps;
-      await prefs.setString('pedometer_day', todayKey);
-      await prefs.setInt('pedometer_baseline', baseline);
+      await prefs.setString(dayPrefKey, todayKey);
+      await prefs.setInt(basePrefKey, baseline);
     }
 
     final todaySensorSteps = (rawHardwareSteps - baseline).clamp(0, 100000);

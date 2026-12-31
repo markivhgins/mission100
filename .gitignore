@@ -16,6 +16,8 @@ website/
 .env
 .env.local
 .env.*.local
+.env.*.backup
+DO_NOT_USE_OLD_*
 *.pem
 *.key
 

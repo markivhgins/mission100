@@ -171,11 +171,54 @@ class FitnessNotifier extends Notifier<FitnessState> {
 
     if (authUserId.isNotEmpty) {
       Future.microtask(() async {
+        await _syncPendingGuestStepsIfAny();
         await loadAll();
+        await initPedometer();
+      });
+    } else {
+      Future.microtask(() async {
+        await _loadGuestSteps();
         await initPedometer();
       });
     }
     return const FitnessState();
+  }
+
+  Future<void> _loadGuestSteps() async {
+    final prefs = await SharedPreferences.getInstance();
+    final todayKey = DateTime.now().toIso8601String().substring(0, 10);
+    final savedDay = prefs.getString('pedometer_day_guest');
+    final guestSteps = savedDay == todayKey ? (prefs.getInt('pedometer_guest_steps') ?? 0) : 0;
+    if (guestSteps > 0) {
+      state = state.copyWith(
+        steps: guestSteps,
+        sensorSteps: guestSteps,
+        distanceKm: double.parse((guestSteps * 0.00076).toStringAsFixed(2)),
+        caloriesEstimated: (guestSteps * 0.04).round(),
+      );
+    }
+  }
+
+  Future<void> _syncPendingGuestStepsIfAny() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final todayKey = DateTime.now().toIso8601String().substring(0, 10);
+      final savedDay = prefs.getString('pedometer_day_guest');
+      final guestSteps = savedDay == todayKey ? (prefs.getInt('pedometer_guest_steps') ?? 0) : 0;
+      await prefs.remove('pedometer_guest_steps');
+      await prefs.remove('pedometer_baseline_guest');
+      await prefs.remove('pedometer_day_guest');
+      if (guestSteps > 0) {
+        final syncId = 'guest_merge_${DateTime.now().millisecondsSinceEpoch}_$guestSteps';
+        await api.post('/wellness/fitness/sync', data: {
+          'syncId': syncId,
+          'sensorSteps': guestSteps,
+          'source': 'GOOGLE_FIT',
+        });
+      }
+    } catch (e) {
+      debugPrint('Guest step merge error: $e');
+    }
   }
 
   Future<void> loadAll() async {
@@ -292,8 +335,7 @@ class FitnessNotifier extends Notifier<FitnessState> {
   }
 
   Future<void> _handleSensorStepCount(int rawHardwareSteps) async {
-    final uid = _activeUserId;
-    if (uid.isEmpty) return;
+    final uid = _activeUserId.isNotEmpty ? _activeUserId : 'guest';
 
     final prefs = await SharedPreferences.getInstance();
     final todayKey = DateTime.now().toIso8601String().substring(0, 10);
@@ -322,6 +364,11 @@ class FitnessNotifier extends Notifier<FitnessState> {
       distanceKm: newDist > state.distanceKm ? newDist : state.distanceKm,
       caloriesEstimated: newCal > state.caloriesEstimated ? newCal : state.caloriesEstimated,
     );
+
+    if (_activeUserId.isEmpty) {
+      await prefs.setInt('pedometer_guest_steps', todaySensorSteps);
+      return;
+    }
 
     final now = DateTime.now();
     if (_lastAutoSyncAt == null || now.difference(_lastAutoSyncAt!).inSeconds >= 30) {

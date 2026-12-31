@@ -45,8 +45,16 @@ class AuthNotifier extends Notifier<AuthState> {
     state = state.copyWith(user: user);
   }
 
-  void logout() {
+  Future<void> logout() async {
     state = AuthState();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.remove('accessToken');
+      await prefs.remove('refreshToken');
+      await prefs.remove('pedometer_guest_steps');
+      await prefs.remove('pedometer_baseline_guest');
+      await prefs.remove('pedometer_day_guest');
+    } catch (_) {}
   }
 
   Future<void> hydrate() async {

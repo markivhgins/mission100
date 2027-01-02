@@ -205,6 +205,7 @@ class FitnessNotifier extends Notifier<FitnessState> {
     final savedDay = prefs.getString('pedometer_day_guest');
     final guestSteps = savedDay == todayKey ? (prefs.getInt('pedometer_guest_steps') ?? 0) : 0;
     if (guestSteps > 0) {
+      if (!ref.mounted) return;
       state = state.copyWith(
         steps: guestSteps,
         sensorSteps: guestSteps,
@@ -237,6 +238,7 @@ class FitnessNotifier extends Notifier<FitnessState> {
   }
 
   Future<void> loadAll() async {
+    if (!ref.mounted) return;
     state = state.copyWith(isLoading: true, error: null);
     try {
       final results = await Future.wait([
@@ -244,6 +246,7 @@ class FitnessNotifier extends Notifier<FitnessState> {
         api.get('/wellness/challenges'),
         api.get('/wellness/leaderboard?scope=all&period=week'),
       ]);
+      if (!ref.mounted) return;
 
       final fitnessRes = results[0].data;
       final challengesRes = results[1].data;
@@ -302,6 +305,7 @@ class FitnessNotifier extends Notifier<FitnessState> {
       }
     } catch (e) {
       debugPrint('Fitness loadAll error: $e');
+      if (!ref.mounted) return;
       state = state.copyWith(
         isLoading: false,
         error: 'Could not sync latest activity. Showing local view.',
@@ -320,6 +324,7 @@ class FitnessNotifier extends Notifier<FitnessState> {
 
     try {
       final status = await Permission.activityRecognition.request();
+      if (!ref.mounted) return;
       if (!status.isGranted) {
         // Still allow accelerometer motion fallback if activity permission was denied
         _startAccelerometerFallback();
@@ -327,8 +332,10 @@ class FitnessNotifier extends Notifier<FitnessState> {
       }
 
       await _stepSub?.cancel();
+      if (!ref.mounted) return;
       _stepSub = Pedometer.stepCountStream.listen(
         (StepCount event) async {
+          if (!ref.mounted) return;
           if (!_hardwareStepReceived) {
             _hardwareStepReceived = true;
             _fallbackTimer?.cancel();
@@ -339,7 +346,7 @@ class FitnessNotifier extends Notifier<FitnessState> {
         },
         onError: (err) {
           debugPrint('Pedometer stream error: $err');
-          _startAccelerometerFallback();
+          if (ref.mounted) _startAccelerometerFallback();
         },
       );
 
@@ -347,29 +354,30 @@ class FitnessNotifier extends Notifier<FitnessState> {
       // activate the sensors_plus accelerometer step detector fallback.
       _fallbackTimer?.cancel();
       _fallbackTimer = Timer(const Duration(seconds: 4), () {
-        if (!_hardwareStepReceived) {
+        if (ref.mounted && !_hardwareStepReceived) {
           _startAccelerometerFallback();
         }
       });
 
+      if (!ref.mounted) return;
       state = state.copyWith(
         sensorAvailable: true,
         sensorStatusLabel: 'Phone Step Sensor Active',
       );
     } catch (e) {
       debugPrint('Pedometer init failed: $e');
-      _startAccelerometerFallback();
+      if (ref.mounted) _startAccelerometerFallback();
     }
   }
 
   void _startAccelerometerFallback() {
-    if (kIsWeb || _hardwareStepReceived || _accelSub != null) return;
-    try {
+    if (kIsWeb || !ref.mounted || _hardwareStepReceived || _accelSub != null) return;
+    runZonedGuarded(() {
       _accelSub = accelerometerEventStream(
         samplingPeriod: SensorInterval.gameInterval,
       ).listen(
         (AccelerometerEvent event) {
-          if (_hardwareStepReceived) return;
+          if (!ref.mounted || _hardwareStepReceived) return;
           final mag = math.sqrt(event.x * event.x + event.y * event.y + event.z * event.z);
           final linear = (mag - 9.81).abs();
           if (linear > 2.2) {
@@ -382,28 +390,36 @@ class FitnessNotifier extends Notifier<FitnessState> {
         },
         onError: (err) {
           debugPrint('Accelerometer fallback error: $err');
+          if (!ref.mounted) return;
           state = state.copyWith(
             sensorAvailable: false,
             sensorStatusLabel: 'Step Sensor Unavailable',
           );
         },
       );
+      if (!ref.mounted) return;
       state = state.copyWith(
         sensorAvailable: true,
         sensorStatusLabel: 'Motion Step Sensor Active',
       );
-    } catch (e) {
+    }, (e, _) {
       debugPrint('Accelerometer fallback init failed: $e');
+      if (!ref.mounted) return;
       state = state.copyWith(
         sensorAvailable: false,
         sensorStatusLabel: 'Step Sensor Unavailable',
       );
-    }
+    });
   }
+
+  @visibleForTesting
+  Future<void> debugProcessHardwareSteps(int rawHardwareSteps) =>
+      _handleSensorStepCount(rawHardwareSteps);
 
   Future<void> _handleSensorStepCount(int rawHardwareSteps) async {
     final uid = _activeUserId.isNotEmpty ? _activeUserId : 'guest';
     final prefs = await SharedPreferences.getInstance();
+    if (!ref.mounted) return;
     final todayKey = DateTime.now().toIso8601String().substring(0, 10);
     final dayPrefKey = 'pedometer_day_$uid';
     final lastRawKey = 'pedometer_last_raw_$uid';
@@ -463,6 +479,7 @@ class FitnessNotifier extends Notifier<FitnessState> {
   }
 
   Future<void> syncSteps({int? sensorSteps, int? manualStepsDelta}) async {
+    if (!ref.mounted) return;
     state = state.copyWith(isSyncing: true);
     try {
       final syncId = 'sync_${DateTime.now().millisecondsSinceEpoch}_${sensorSteps ?? 0}_${manualStepsDelta ?? 0}';
@@ -472,11 +489,14 @@ class FitnessNotifier extends Notifier<FitnessState> {
         if (manualStepsDelta != null) 'manualStepsDelta': manualStepsDelta,
         'source': state.sensorAvailable ? 'GOOGLE_FIT' : 'MANUAL',
       });
+      if (!ref.mounted) return;
       await loadAll();
     } catch (e) {
       debugPrint('syncSteps error: $e');
     } finally {
-      state = state.copyWith(isSyncing: false);
+      if (ref.mounted) {
+        state = state.copyWith(isSyncing: false);
+      }
     }
   }
 

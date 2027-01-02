@@ -1,8 +1,10 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:pedometer/pedometer.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:sensors_plus/sensors_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../core/network/api_client.dart';
 import '../../auth/providers/auth_provider.dart';
@@ -153,7 +155,12 @@ class FitnessState {
 
 class FitnessNotifier extends Notifier<FitnessState> {
   StreamSubscription<StepCount>? _stepSub;
+  StreamSubscription<AccelerometerEvent>? _accelSub;
+  Timer? _fallbackTimer;
+  bool _hardwareStepReceived = false;
+  DateTime? _lastAccelStepAt;
   DateTime? _lastAutoSyncAt;
+  int _lastSyncedSensorSteps = 0;
   String _activeUserId = '';
 
   @override
@@ -162,18 +169,26 @@ class FitnessNotifier extends Notifier<FitnessState> {
       authProvider.select((a) => (a.user?['_id'] ?? a.user?['id'] ?? '').toString()),
     );
     _activeUserId = authUserId;
+    _hardwareStepReceived = false;
+    _lastAccelStepAt = null;
     _lastAutoSyncAt = null;
+    _lastSyncedSensorSteps = 0;
 
     ref.onDispose(() {
+      _fallbackTimer?.cancel();
+      _fallbackTimer = null;
       _stepSub?.cancel();
       _stepSub = null;
+      _accelSub?.cancel();
+      _accelSub = null;
     });
 
     if (authUserId.isNotEmpty) {
       Future.microtask(() async {
+        // Start hardware/motion sensor immediately without waiting on network
+        unawaited(initPedometer());
         await _syncPendingGuestStepsIfAny();
         await loadAll();
-        await initPedometer();
       });
     } else {
       Future.microtask(() async {
@@ -240,13 +255,19 @@ class FitnessNotifier extends Notifier<FitnessState> {
         final targets = (data['targets'] as Map<String, dynamic>?) ?? {};
         final streak = (data['streak'] as Map<String, dynamic>?) ?? {};
 
+        final serverSteps = (today['steps'] as num?)?.toInt() ?? 0;
+        final serverSensor = (today['sensorSteps'] as num?)?.toInt() ?? 0;
+        final serverManual = (today['manualSteps'] as num?)?.toInt() ?? 0;
+        final serverDist = (today['distance'] as num?)?.toDouble() ?? 0.0;
+        final serverCal = (today['calories'] as num?)?.toInt() ?? 0;
+
         state = state.copyWith(
           isLoading: false,
-          steps: (today['steps'] as num?)?.toInt() ?? 0,
-          sensorSteps: (today['sensorSteps'] as num?)?.toInt() ?? 0,
-          manualSteps: (today['manualSteps'] as num?)?.toInt() ?? 0,
-          distanceKm: (today['distance'] as num?)?.toDouble() ?? 0.0,
-          caloriesEstimated: (today['calories'] as num?)?.toInt() ?? 0,
+          steps: math.max(serverSteps, state.steps),
+          sensorSteps: math.max(serverSensor, state.sensorSteps),
+          manualSteps: serverManual,
+          distanceKm: math.max(serverDist, state.distanceKm),
+          caloriesEstimated: math.max(serverCal, state.caloriesEstimated),
           activeMinutes: (today['activeMinutes'] as num?)?.toInt() ?? 0,
           source: today['source']?.toString() ?? 'MANUAL',
           stepGoal: (targets['steps'] as num?)?.toInt() ?? 8000,
@@ -292,7 +313,7 @@ class FitnessNotifier extends Notifier<FitnessState> {
     if (kIsWeb) {
       state = state.copyWith(
         sensorAvailable: false,
-        sensorStatusLabel: 'Web Preview • Manual & GPS Mode',
+        sensorStatusLabel: 'Web Preview • Use Android App for Step Sensor',
       );
       return;
     }
@@ -300,26 +321,36 @@ class FitnessNotifier extends Notifier<FitnessState> {
     try {
       final status = await Permission.activityRecognition.request();
       if (!status.isGranted) {
-        state = state.copyWith(
-          sensorAvailable: false,
-          sensorStatusLabel: 'Sensor Permission Off • Manual Mode',
-        );
+        // Still allow accelerometer motion fallback if activity permission was denied
+        _startAccelerometerFallback();
         return;
       }
 
       await _stepSub?.cancel();
       _stepSub = Pedometer.stepCountStream.listen(
         (StepCount event) async {
+          if (!_hardwareStepReceived) {
+            _hardwareStepReceived = true;
+            _fallbackTimer?.cancel();
+            await _accelSub?.cancel();
+            _accelSub = null;
+          }
           await _handleSensorStepCount(event.steps);
         },
         onError: (err) {
           debugPrint('Pedometer stream error: $err');
-          state = state.copyWith(
-            sensorAvailable: false,
-            sensorStatusLabel: 'Step Sensor Unavailable • Manual Mode',
-          );
+          _startAccelerometerFallback();
         },
       );
+
+      // If hardware step counter does not emit within 4s (common on devices without TYPE_STEP_COUNTER),
+      // activate the sensors_plus accelerometer step detector fallback.
+      _fallbackTimer?.cancel();
+      _fallbackTimer = Timer(const Duration(seconds: 4), () {
+        if (!_hardwareStepReceived) {
+          _startAccelerometerFallback();
+        }
+      });
 
       state = state.copyWith(
         sensorAvailable: true,
@@ -327,53 +358,107 @@ class FitnessNotifier extends Notifier<FitnessState> {
       );
     } catch (e) {
       debugPrint('Pedometer init failed: $e');
+      _startAccelerometerFallback();
+    }
+  }
+
+  void _startAccelerometerFallback() {
+    if (kIsWeb || _hardwareStepReceived || _accelSub != null) return;
+    try {
+      _accelSub = accelerometerEventStream(
+        samplingPeriod: SensorInterval.gameInterval,
+      ).listen(
+        (AccelerometerEvent event) {
+          if (_hardwareStepReceived) return;
+          final mag = math.sqrt(event.x * event.x + event.y * event.y + event.z * event.z);
+          final linear = (mag - 9.81).abs();
+          if (linear > 2.2) {
+            final now = DateTime.now();
+            if (_lastAccelStepAt == null || now.difference(_lastAccelStepAt!).inMilliseconds >= 340) {
+              _lastAccelStepAt = now;
+              unawaited(_addSensorStepsDelta(1));
+            }
+          }
+        },
+        onError: (err) {
+          debugPrint('Accelerometer fallback error: $err');
+          state = state.copyWith(
+            sensorAvailable: false,
+            sensorStatusLabel: 'Step Sensor Unavailable',
+          );
+        },
+      );
+      state = state.copyWith(
+        sensorAvailable: true,
+        sensorStatusLabel: 'Motion Step Sensor Active',
+      );
+    } catch (e) {
+      debugPrint('Accelerometer fallback init failed: $e');
       state = state.copyWith(
         sensorAvailable: false,
-        sensorStatusLabel: 'Sensor Unavailable • Manual Mode',
+        sensorStatusLabel: 'Step Sensor Unavailable',
       );
     }
   }
 
   Future<void> _handleSensorStepCount(int rawHardwareSteps) async {
     final uid = _activeUserId.isNotEmpty ? _activeUserId : 'guest';
-
     final prefs = await SharedPreferences.getInstance();
     final todayKey = DateTime.now().toIso8601String().substring(0, 10);
     final dayPrefKey = 'pedometer_day_$uid';
-    final basePrefKey = 'pedometer_baseline_$uid';
+    final lastRawKey = 'pedometer_last_raw_$uid';
     final savedDay = prefs.getString(dayPrefKey);
-    int baseline = prefs.getInt(basePrefKey) ?? rawHardwareSteps;
+    final prevRaw = prefs.getInt(lastRawKey);
 
-    // Reset baseline if new day or device rebooted (rawHardwareSteps < baseline)
-    if (savedDay != todayKey || rawHardwareSteps < baseline) {
-      baseline = rawHardwareSteps;
+    int delta = 0;
+    if (savedDay != todayKey || prevRaw == null || rawHardwareSteps < prevRaw) {
       await prefs.setString(dayPrefKey, todayKey);
-      await prefs.setInt(basePrefKey, baseline);
+      await prefs.setInt(lastRawKey, rawHardwareSteps);
+    } else {
+      delta = (rawHardwareSteps - prevRaw).clamp(0, 50000);
+      if (delta > 0) {
+        await prefs.setInt(lastRawKey, rawHardwareSteps);
+      }
     }
 
-    final todaySensorSteps = (rawHardwareSteps - baseline).clamp(0, 100000);
-    final newTotal = todaySensorSteps + state.manualSteps;
+    if (delta > 0) {
+      await _addSensorStepsDelta(delta);
+    } else if (!state.sensorAvailable || state.sensorStatusLabel != 'Phone Step Sensor Active') {
+      state = state.copyWith(
+        sensorAvailable: true,
+        sensorStatusLabel: 'Phone Step Sensor Active',
+      );
+    }
+  }
+
+  Future<void> _addSensorStepsDelta(int delta) async {
+    if (delta <= 0) return;
+    final newSensorSteps = state.sensorSteps + delta;
+    final newTotal = state.steps + delta;
     final newDist = double.parse((newTotal * 0.00076).toStringAsFixed(2));
     final newCal = (newTotal * 0.04).round();
 
     state = state.copyWith(
       sensorAvailable: true,
-      sensorStatusLabel: 'Phone Step Sensor Active',
-      sensorSteps: todaySensorSteps,
-      steps: newTotal > state.steps ? newTotal : state.steps,
-      distanceKm: newDist > state.distanceKm ? newDist : state.distanceKm,
-      caloriesEstimated: newCal > state.caloriesEstimated ? newCal : state.caloriesEstimated,
+      sensorSteps: newSensorSteps,
+      steps: newTotal,
+      distanceKm: math.max(newDist, state.distanceKm),
+      caloriesEstimated: math.max(newCal, state.caloriesEstimated),
     );
 
     if (_activeUserId.isEmpty) {
-      await prefs.setInt('pedometer_guest_steps', todaySensorSteps);
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('pedometer_day_guest', DateTime.now().toIso8601String().substring(0, 10));
+      await prefs.setInt('pedometer_guest_steps', newSensorSteps);
       return;
     }
 
     final now = DateTime.now();
-    if (_lastAutoSyncAt == null || now.difference(_lastAutoSyncAt!).inSeconds >= 30) {
+    final stepDiff = newSensorSteps - _lastSyncedSensorSteps;
+    if (_lastAutoSyncAt == null || now.difference(_lastAutoSyncAt!).inSeconds >= 10 || stepDiff >= 10) {
       _lastAutoSyncAt = now;
-      await syncSteps(sensorSteps: todaySensorSteps);
+      _lastSyncedSensorSteps = newSensorSteps;
+      await syncSteps(sensorSteps: newSensorSteps);
     }
   }
 
